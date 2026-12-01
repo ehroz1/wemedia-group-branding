@@ -647,6 +647,9 @@ a { color: inherit; }
 .video-foot { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 14px 16px; margin-top: auto; }
 .video-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip-ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-muted); }
+/* Паттерн и иконки: картинка уже на фирменном фоне — во всю карточку. */
+.video-card.is-extra .video-stage { padding: 0; height: auto; aspect-ratio: 1 / 1; background: var(--c); }
+.video-card.is-extra .video-stage img { width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 0; }
 .video-howto { margin-top: 14px; border: none; border-radius: var(--radius-lg); background: var(--bg-elevated); }
 .md { padding: 0 22px 18px; max-width: 760px; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 .md h4 { margin: 18px 0 6px; color: var(--text); font-size: 14.5px; font-weight: 700; }

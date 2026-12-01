@@ -8,6 +8,7 @@
                           фона и с фоном) и форматах SVG, PDF, EPS, PNG, JPG;
   assets/fonts/<brand>/ — шрифты, по семейству ZIP-архив;
   assets/preview/       — облегчённые woff2 для образцов шрифтов на сайте;
+  assets/extras/        — готовые файлы «Графика» (паттерн, иконки и т.п.);
   downloads/            — ZIP «всё про платформу» и «весь бренд-кит»;
   js/data.js            — описание всего этого для страницы (генерируется).
 
@@ -40,8 +41,41 @@ WHITE = "#FFFFFF"
 BLACK = "#000000"
 # Цвета edubridge из брендбука.
 EB_BLUE, EB_INK, EB_LIME, EB_LIGHT = "#0A34F5", "#121418", "#C8F169", "#5C7CFF"
+# Палитра We Kitchen из гайдлайна (HEX). В PDF-исходниках цвета отличаются на
+# единицу (#4E3B2C, #CE491C) — подставляем точные значения из гайда.
+WK_BROWN, WK_IVORY, WK_MUSTARD, WK_ORANGE, WK_TEAL = "#4E3B2B", "#E8E3C3", "#DEA937", "#CE4A1C", "#0C8E90"
+WK_SRC_BROWN, WK_SRC_ORANGE = "#4E3B2C", "#CE491C"  # как лежат в исходном PDF
 PNG_SIZE = 4000  # длинная сторона готовых PNG/JPG, px
 PAD = 0.2  # поле вокруг логотипа в вариантах с фоном, доля длинной стороны
+
+def _wk(key, label, tag, brown, orange):
+    """Двухцветная версия We Kitchen: brown — слот «WE, дверь, подпись», orange — «KIT CHEN»."""
+    return {"key": key, "label": label, "tag": tag, "map": {WK_SRC_BROWN: brown, WK_SRC_ORANGE: orange}}
+
+
+def _wk_mono(key, label, tag, color):
+    return {"key": key, "label": label, "tag": tag, "color": color}
+
+
+# 11 цветовых версий из гайдлайна (по порядку файлов -01 … -11).
+WK_FG = [
+    _wk("brand", "Основной", "main", WK_BROWN, WK_ORANGE),
+    _wk("brown-mustard", "Коричневый + горчичный", "brown-mustard", WK_BROWN, WK_MUSTARD),
+    _wk("brown-teal", "Коричневый + бирюзовый", "brown-teal", WK_BROWN, WK_TEAL),
+    _wk("ivory-orange", "Светлый + оранжевый", "ivory-orange", WK_IVORY, WK_ORANGE),
+    _wk("ivory-mustard", "Светлый + горчичный", "ivory-mustard", WK_IVORY, WK_MUSTARD),
+    _wk("ivory-teal", "Светлый + бирюзовый", "ivory-teal", WK_IVORY, WK_TEAL),
+    _wk_mono("orange", "Оранжевый", "orange", WK_ORANGE),
+    _wk_mono("mustard", "Горчичный", "mustard", WK_MUSTARD),
+    _wk_mono("teal", "Бирюзовый", "teal", WK_TEAL),
+    _wk_mono("brown", "Коричневый", "brown", WK_BROWN),
+    _wk_mono("ivory", "Светлый", "ivory", WK_IVORY),
+]
+# Все 11 версий без фона + сочетания с фоном, как на странице 10 гайдлайна.
+WK_VARIANTS = [(f["key"], "none") for f in WK_FG] + [
+    ("brand", "ivory"), ("ivory-orange", "brown"), ("ivory-mustard", "orange"),
+    ("ivory-orange", "mustard"), ("ivory", "teal"), ("brown", "ivory"),
+]
 
 BRANDS = [
     {
@@ -189,6 +223,51 @@ BRANDS = [
             {"family": "Unbounded", "dir": "Unbounded", "glob": "*.ttf", "license": "OFL"},
         ],
     },
+    {
+        "id": "wekitchen",
+        "name": "We Kitchen",
+        "slug": "we-kitchen",
+        # Гайдлайн (сжат до ~4 МБ для сайта — оригинал 17 МБ у владельца).
+        "guide": "wekitchen-guide.pdf",
+        # Паттерн и иконки: готовые файлы без обработки (source/extras/wekitchen).
+        "extras": {
+            "dir": "wekitchen",
+            "title": "Паттерн и иконки",
+            "lead": "Фирменная графика We Kitchen: паттерн из «открытой двери» логотипа и набор иконок. Исходники для дизайнера — AI и CDR.",
+            "items": [
+                {"id": "pattern", "name": "Паттерн", "note": "Прозрачный PNG 4167 × 4167 px — кладётся поверх фона, цвет фона виден сквозь рисунок",
+                 "preview": "pattern.png", "bg": WK_IVORY,
+                 "files": [("PNG", "pattern.png"), ("AI", "pattern.ai"), ("CDR", "pattern.cdr")]},
+                {"id": "icons", "name": "Набор иконок", "note": "Стрелки и значки в стиле бренда · вектор",
+                 "preview": "icons.pdf", "bg": WHITE,
+                 "files": [("PDF", "icons.pdf"), ("AI", "icons.ai"), ("CDR", "icons.cdr")]},
+            ],
+        },
+        # Фоны — цвета палитры из гайда.
+        "bg": [
+            {"key": "none", "label": "Без фона", "tag": ""},
+            {"key": "ivory", "label": "Vintage Ivory", "tag": "ivory", "color": WK_IVORY},
+            {"key": "brown", "label": "Walnut Radio", "tag": "brown", "color": WK_BROWN},
+            {"key": "teal", "label": "Analog Teal", "tag": "teal", "color": WK_TEAL},
+            {"key": "orange", "label": "Burnt Orange", "tag": "orange", "color": WK_ORANGE},
+            {"key": "mustard", "label": "Mustard Gold", "tag": "mustard", "color": WK_MUSTARD},
+        ],
+        "darkBg": "brown",
+        "logos": [
+            {
+                "id": "wekitchen", "name": "We Kitchen — основной", "src": "wekitchen-primary.pdf", "file": "we-kitchen",
+                "fg": WK_FG, "variants": WK_VARIANTS, "onDark": "ivory-orange",
+            },
+            {
+                "id": "wekitchen-short", "name": "We Kitchen — без подписи", "src": "wekitchen-secondary.pdf", "file": "we-kitchen-short",
+                "fg": WK_FG, "variants": WK_VARIANTS, "onDark": "ivory-orange",
+            },
+        ],
+        "fonts": [
+            {"family": "Gropled", "dir": ".", "glob": "GROPLED-*.TTF", "license": "commercial"},
+            {"family": "Helvetica", "dir": ".", "glob": "HELVETICA_*.OTF", "license": "commercial"},
+        ],
+    },
 ]
 
 # Версии логотипа по умолчанию. fg — «цвет знака»: brand (фирменные цвета
@@ -220,8 +299,9 @@ def run(*cmd, **kw):
 
 
 def inkscape_plain(src: Path, dst: Path):
-    """SVG/PDF → простой SVG, обрезанный точно по рисунку."""
-    run("inkscape", src, "--export-type=svg", "--export-plain-svg",
+    """SVG/PDF → простой SVG, обрезанный точно по рисунку (у многостраничного
+    PDF берётся первая страница — у We Kitchen это основной цвет)."""
+    run("inkscape", src, "--pdf-page=1", "--export-type=svg", "--export-plain-svg",
         "--export-area-drawing", "--export-text-to-path", "-o", dst)
 
 
@@ -362,6 +442,9 @@ def build_logo(brand, logo, tmp: Path):
     elif src.suffix == ".svg":
         inkscape_plain(src, plain)
         color = detect_color(src.read_text())
+    elif src.suffix == ".pdf":
+        inkscape_plain(src, plain)
+        color = detect_color(plain.read_text())
     else:
         trace(src, plain, tmp)
         color = "#000000"
@@ -445,6 +528,8 @@ def build_logo(brand, logo, tmp: Path):
 
 
 STYLE_NAMES = [
+    ("boldoblique", "Bold Oblique", 700, True), ("lightoblique", "Light Oblique", 300, True),
+    ("oblique", "Oblique", 400, True),
     ("extrabolditalic", "ExtraBold Italic", 800, True), ("extralightitalic", "ExtraLight Italic", 200, True),
     ("semibolditalic", "SemiBold Italic", 600, True), ("blackitalic", "Black Italic", 900, True),
     ("bolditalic", "Bold Italic", 700, True), ("mediumitalic", "Medium Italic", 500, True),
@@ -579,6 +664,38 @@ def build_video(brand):
     return {"items": items, "instruction": instruction, "zip": {"url": rel(zpath), "size": fsize(zpath)}}
 
 
+def build_extras(brand):
+    """Готовые файлы «Графика» (паттерн, иконки): копии, превью и общий ZIP."""
+    cfg = brand.get("extras")
+    if not cfg:
+        return None
+    src = SRC / "extras" / cfg["dir"]
+    out = ASSETS / "extras" / brand["id"]
+    (out / "preview").mkdir(parents=True)
+    items = []
+    for it in cfg["items"]:
+        files = []
+        for label, name in it["files"]:
+            dst = out / f"{brand['slug']}_{name}"
+            shutil.copy2(src / name, dst)
+            files.append({"label": label, "url": rel(dst), "size": fsize(dst)})
+        # Превью: рисунок на фирменном фоне (паттерн прозрачный, без фона его не видно).
+        prev = out / "preview" / f"{it['id']}.png"
+        srcp = src / it["preview"]
+        pre = ["-density", "100"] if srcp.suffix == ".pdf" else []
+        run("convert", *pre, f"{srcp}[0]", "-background", it["bg"], "-alpha", "remove", "-alpha", "off",
+            "-resize", "900x900>", "-strip", prev)
+        items.append({"id": it["id"], "name": it["name"], "note": it.get("note", ""),
+                      "bg": it["bg"], "preview": rel(prev), "files": files})
+    zpath = out / f"{brand['slug']}_graphics.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(out.iterdir()):
+            if p.is_file() and p != zpath:
+                z.write(p, f"{brand['name']} — {cfg['title']}/{p.name}")
+    return {"title": cfg["title"], "lead": cfg["lead"], "items": items,
+            "zip": {"url": rel(zpath), "size": fsize(zpath)}}
+
+
 def main():
     for d in (ASSETS, DOWNLOADS):
         if d.exists():
@@ -601,6 +718,9 @@ def main():
             video = build_video(brand)
             if video:
                 entry["video"] = video
+            extras = build_extras(brand)
+            if extras:
+                entry["extras"] = extras
             data["brands"].append({**entry,
                                    "logos": logos, "fonts": fonts})
 
@@ -627,6 +747,13 @@ def main():
                         for name in vz.namelist():
                             data_ = vz.read(name)
                             arc = "Видео/" + name.split("/", 1)[1]
+                            z.writestr(f"{b['name']}/{arc}", data_)
+                            zall.writestr(f"WE media group — бренд-кит/{b['name']}/{arc}", data_)
+                if b.get("extras"):
+                    with zipfile.ZipFile(ROOT / b["extras"]["zip"]["url"]) as ez:
+                        for name in ez.namelist():
+                            data_ = ez.read(name)
+                            arc = "Графика/" + name.split("/", 1)[1]
                             z.writestr(f"{b['name']}/{arc}", data_)
                             zall.writestr(f"WE media group — бренд-кит/{b['name']}/{arc}", data_)
                 if b.get("guide"):

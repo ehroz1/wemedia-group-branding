@@ -342,6 +342,37 @@
     ]);
   }
 
+  function extrasCard(item) {
+    return el("article", { class: "video-card is-extra" }, [
+      el("div", { class: "video-stage", style: `--c:${item.bg}` }, el("img", { src: item.preview, alt: item.name, loading: "lazy" })),
+      el("div", { class: "video-foot" }, [
+        el("div", {}, [
+          el("div", { class: "logo-card-name", text: item.name }),
+          el("div", { class: "logo-card-meta", text: item.note }),
+        ]),
+        el("div", { class: "video-actions" }, item.files.map((f) => el("a", {
+          class: "chip-dl",
+          href: f.url,
+          download: "",
+          title: `Скачать ${f.label} · ${fmtSize(f.size)}`,
+          text: `${f.label} · ${fmtSize(f.size)}`,
+        }))),
+      ]),
+    ]);
+  }
+
+  function extrasBlock(b) {
+    const x = b.extras;
+    return el("div", { class: "video-block" }, [
+      el("div", { class: "sub-head" }, [
+        el("h3", { class: "sub-title", text: x.title }),
+        el("a", { class: "chip-dl", href: x.zip.url, download: "", text: "Всё · ZIP · " + fmtSize(x.zip.size) }),
+      ]),
+      el("p", { class: "sub-lead", text: x.lead }),
+      el("div", { class: "video-grid" }, x.items.map(extrasCard)),
+    ]);
+  }
+
   function renderBrands() {
     const main = $("#brands");
     for (const b of DATA.brands) {
@@ -389,6 +420,7 @@
         el("h3", { class: "sub-title", text: "Шрифты" }),
         fonts,
         b.video ? videoBlock(b) : null,
+        b.extras ? extrasBlock(b) : null,
       ]));
     }
     document.head.append(el("style", { text: fontFaces.join("\n") }));
