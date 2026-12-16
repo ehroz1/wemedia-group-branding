@@ -359,3 +359,9 @@ html { scroll-padding-top: 100px; }
 .lens { background: var(--stage); }
 :root[data-theme="dark"] .lens { background: #3a3a3c; }
 .stage-tag { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Цвета логотипа и фона — одна строка, которую можно листать. */
+.swatches { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.swatches::-webkit-scrollbar { display: none; }
+.sw { flex-shrink: 0; }
+.pair > div { min-width: 0; }
