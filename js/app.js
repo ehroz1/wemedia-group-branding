@@ -220,7 +220,7 @@
     const btn = el("button", { class: "btn btn-icon", title: "Светлая / тёмная тема", "aria-label": "Сменить тему" });
     const apply = (t) => {
       document.documentElement.dataset.theme = t;
-      const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#08090d" : "#f2f3f8";
+      const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#000000" : "#f2f2f7";
       btn.innerHTML = `<span class="ico">${ic(t === "dark" ? "sun" : "moon")}</span>`;
       document.dispatchEvent(new Event("themechange"));
     };
