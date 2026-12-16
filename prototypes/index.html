@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Три варианта интерфейса бренд-кита — сравнение</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.05; }
+  h2 { font-size: 24px; margin: 48px 0 12px; }
+  p, li { font-size: 15px; line-height: 1.55; font-weight: 400; }
+  .lead { font-size: 17px; color: var(--text-muted); max-width: 760px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card h3 { font-size: 18px; }
+  .card img { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; }
+  .card .pics { display: grid; grid-template-columns: 1fr 96px; gap: 8px; align-items: start; }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card li { font-size: 14px; }
+  .pro { color: #1a7f37; } .con { color: #b42318; }
+  :root[data-theme="dark"] .pro { color: #4ade80; } :root[data-theme="dark"] .con { color: #f87171; }
+  .card .btn { align-self: flex-start; margin-top: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 14px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  td.num { font-variant-numeric: tabular-nums; }
+  tr.cur td { color: var(--text-muted); }
+  .best { font-weight: 700; }
+  .tabs { display: flex; gap: 6px; margin: 8px 0 12px; }
+  .note { background: var(--soft); border-radius: 10px; padding: 14px 16px; font-size: 14px; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 860px) { .cards, .twocol { grid-template-columns: 1fr; } .tbl { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<header class="bar"><a class="bar-logo" href="../" aria-label="К бренд-киту"></a><span class="bar-spacer"></span><span id="theme"></span></header>
+<div class="wrap">
+  <h1 class="display">Три варианта интерфейса бренд-кита</h1>
+  <p class="lead">Цель — меньше кликов и прокрутки, аккуратный вид. Все три варианта рабочие: на настоящих логотипах и шрифтах, файлы скачиваются. Откройте и попробуйте сами.</p>
+
+  <div class="cards">
+    <article class="card">
+      <h3>A · Компактная лента</h3>
+      <div class="pics"><img src="shots/a-desktop.jpg" alt="Вариант A на компьютере"><img src="shots/a-mobile.jpg" alt="Вариант A на телефоне"></div>
+      <p class="muted" style="margin:0">Та же одна длинная страница, но каждая платформа — одна плотная карточка: логотипы слева, шрифты и материалы справа.</p>
+      <ul>
+        <li class="pro">Страница в 3 раза короче (11 → 3,8 экрана)</li>
+        <li class="pro">Цвет меняется кружками прямо на карточке</li>
+        <li class="pro">Фон и любой формат — через «⋯», без большого окна</li>
+        <li class="con">Всё ещё много листать, если не пользоваться меню</li>
+      </ul>
+      <a class="btn btn-primary" href="a.html">Открыть вариант A</a>
+    </article>
+    <article class="card">
+      <h3>B · Одна платформа на экране</h3>
+      <div class="pics"><img src="shots/b-desktop.jpg" alt="Вариант B на компьютере"><img src="shots/b-mobile.jpg" alt="Вариант B на телефоне"></div>
+      <p class="muted" style="margin:0">Сверху — логотипы платформ как вкладки. Видно только выбранную платформу, она помещается в один экран. Сайт запоминает последнюю.</p>
+      <ul>
+        <li class="pro">Почти без прокрутки: всё в одном экране</li>
+        <li class="pro">Платформу узнаёшь по логотипу</li>
+        <li class="pro">Меньше всего «шума» на экране</li>
+        <li class="con">Нельзя одним взглядом увидеть все платформы сразу</li>
+      </ul>
+      <a class="btn btn-primary" href="b.html">Открыть вариант B</a>
+    </article>
+    <article class="card">
+      <h3>C · Студия</h3>
+      <div class="pics"><img src="shots/c-desktop.jpg" alt="Вариант C на компьютере"><img src="shots/c-mobile.jpg" alt="Вариант C на телефоне"></div>
+      <p class="muted" style="margin:0">Как файловый менеджер: слева список платформ и логотипов, по центру большой предпросмотр, справа все настройки и одна большая кнопка «Скачать».</p>
+      <ul>
+        <li class="pro">Нет всплывающих окон — настройки всегда на виду</li>
+        <li class="pro">Видно, что именно скачаешь: цвет, фон, формат, вес файла</li>
+        <li class="pro">На телефоне кнопка «Скачать» всегда внизу экрана</li>
+        <li class="con">Для простого PNG на один клик больше, чем у A и B</li>
+      </ul>
+      <a class="btn btn-primary" href="c.html">Открыть вариант C</a>
+    </article>
+  </div>
+
+  <h2 class="display">Тест на задачах</h2>
+  <p>Робот выполнил одни и те же 5 задач на текущем сайте и на каждом варианте — на компьютере (1440 × 900) и на телефоне (390 × 844). Считали клики, прокрутку и проверяли, что скачался именно нужный файл. Все 40 прогонов прошли успешно.</p>
+  <ol id="taskList"></ol>
+  <div class="tabs" role="group" aria-label="Устройство">
+    <button class="btn" data-dev="desktop" aria-pressed="true">Компьютер</button>
+    <button class="btn" data-dev="mobile" aria-pressed="false">Телефон</button>
+  </div>
+  <div class="tbl"><table id="sum"></table></div>
+  <p class="muted" style="font-size:13px">Время — оценка по модели KLM (стандартный приём в юзабилити): клик ≈ 2,65 с вместе с «найти и подумать», прокрутка ≈ 1,2 с на экран. «Без меню» — сколько пришлось бы листать человеку, который не пользуется меню платформ, а просто прокручивает страницу.</p>
+  <div class="tbl" style="margin-top:12px"><table id="detail"></table></div>
+
+  <h2 class="display">Что показал тест</h2>
+  <div class="twocol">
+    <div class="note"><b>Клики почти не отличаются.</b> На текущем сайте основная загрузка и так в один клик. Выигрыш вариантов A и B — одна задача «с фоном и JPG» (6 → 5 кликов). У C на простых задачах на клик больше: сначала выбираешь логотип, потом нажимаешь «Скачать».</div>
+    <div class="note"><b>Главный выигрыш — прокрутка и длина страницы.</b> Сейчас страница — 11 экранов на компьютере и 17 на телефоне. У A — 3,8 и 5,7, у B и C — около одного экрана. Чтобы дойти до видео-шаблона на телефоне без меню, сейчас нужно пролистать 11,6 экрана, в A — 4,3. В B листать почти не нужно (0,3 экрана): платформа выбирается вкладкой.</div>
+  </div>
+
+  <h2 class="display">Рекомендация</h2>
+  <p><b>B — основной кандидат</b>: меньше всего прокрутки на обоих устройствах, клики не хуже, чем сейчас, и самый спокойный экран. <b>Из C стоит взять</b> панель настроек вместо всплывающего окна: в нём видно, что скачаешь. <b>A</b> — самый безопасный шаг, если не хочется менять привычную структуру.</p>
+
+  <h2 class="display">Как проверить на живых людях (A/B-тест)</h2>
+  <div class="note">
+    <p style="margin-top:0">Тест выше — на роботе: он показывает усилия, но не то, что люди <i>поймут</i> интерфейс. Настоящий A/B-тест на этом сайте можно провести так:</p>
+    <ol>
+      <li><b>Кого сравнивать:</b> текущий сайт против варианта B (позже — против гибрида B + панель из C). Каждому посетителю случайно показываем одну версию и запоминаем выбор.</li>
+      <li><b>Что считать:</b> доля визитов, где что-то скачали; время до первой загрузки; сколько раз открывали «Настроить» / «⋯» и бросали без скачивания; доля «Весь бренд-кит» (если её много — люди не нашли нужный файл).</li>
+      <li><b>Чем считать:</b> бесплатная аналитика без cookie (например, Plausible или Umami) — событие на каждое скачивание.</li>
+      <li><b>Сколько ждать:</b> на бренд-ките трафик небольшой, поэтому быстрее и надёжнее <b>5 коротких тестов с сотрудниками</b>: дать те же 5 задач и смотреть, где люди застревают. Пять человек находят ~80% проблем.</li>
+    </ol>
+  </div>
+
+  <h2 class="display">Общее для всех вариантов</h2>
+  <ul>
+    <li>Все логотипы в одинаковых окошках с полями — ничего не прижато к краю, кнопки на одной линии.</li>
+    <li>Тёмная тема без белых пятен: подложка подбирается под цвет логотипа.</li>
+    <li>Одна система кнопок: «Всё ZIP», «Гайд» и скачивания выглядят одинаково.</li>
+    <li>Видео-шаблоны и графика свёрнуты в строку «Ещё материалы» — раскрываются по клику.</li>
+    <li>Шрифт интерфейса — Medeo Sans.</li>
+  </ul>
+</div>
+<script src="../js/data.js"></script>
+<script src="common.js"></script>
+<script>
+(async function () {
+  const { $, el } = P;
+  $("#theme").replaceWith(P.themeButton());
+  const R = await (await fetch("results.json")).json();
+  const NAMES = { current: "Сейчас", a: "A · Лента", b: "B · Вкладки", c: "C · Студия" };
+  $("#taskList").replaceChildren(...R.tasks.map((t) => el("li", { text: t.name })));
+  const fmt = (n) => String(n).replace(".", ",");
+  function draw(dev) {
+    const rows = R.results.filter((r) => r.device === dev);
+    const agg = Object.keys(NAMES).map((v) => {
+      const rs = rows.filter((r) => r.variant === v);
+      const sum = (k) => +rs.reduce((a, r) => a + (r[k] || 0), 0).toFixed(1);
+      return { v, clicks: sum("clicks"), scroll: sum("scrollScreens"), noMenu: rs[0].noMenuScreens == null ? "—" : sum("noMenuScreens"), sec: sum("seconds"), page: rs[0].pageScreens, ok: rs.filter((r) => r.ok).length };
+    });
+    const best = (k) => Math.min(...agg.map((a) => (typeof a[k] === "number" ? a[k] : Infinity)));
+    const td = (a, k) => el("td", { class: "num" + (a[k] === best(k) ? " best" : ""), text: fmt(a[k]) });
+    $("#sum").replaceChildren(
+      el("tr", {}, ["Вариант", "Кликов на 5 задач", "Прокрутка, экранов", "Без меню, экранов", "Время, с", "Длина страницы, экранов", "Файл верный"].map((h) => el("th", { text: h }))),
+      ...agg.map((a) => el("tr", { class: a.v === "current" ? "cur" : "" }, [el("td", { text: NAMES[a.v] }), td(a, "clicks"), td(a, "scroll"), td(a, "noMenu"), td(a, "sec"), td(a, "page"), el("td", { text: a.ok + " / 5" })])));
+    $("#detail").replaceChildren(
+      el("tr", {}, [el("th", { text: "Задача: клики / прокрутка" }), ...Object.values(NAMES).map((n) => el("th", { text: n }))]),
+      ...R.tasks.map((t) => el("tr", {}, [el("td", { text: t.name }), ...Object.keys(NAMES).map((v) => {
+        const r = rows.find((x) => x.variant === v && x.task === t.id);
+        return el("td", { class: "num", text: `${r.clicks} кл. · ${fmt(r.scrollScreens)} эк.` });
+      })])));
+  }
+  document.querySelectorAll("[data-dev]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-dev]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    draw(b.dataset.dev);
+  }));
+  draw("desktop");
+})();
+</script>
+</body>
+</html>

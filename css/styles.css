@@ -1,14 +1,14 @@
 /* ---------- Бренд-кит WE media group ----------
    Внешний вид — как у picta.cc: почти чёрный/почти белый, без теней,
    маленькие скругления. Шрифты — фирменные шрифты WE media group:
-   Inter для интерфейса и текста, Non Bureau Extended для заголовков.
+   Medeo Sans для интерфейса и текста, Non Bureau Extended для заголовков.
    Файлы в fonts/ урезаны под сайт (tools/webfonts.py), лицензия SIL OFL. */
 @font-face {
-  font-family: "Inter";
+  font-family: "Medeo Sans";
   font-style: normal;
   font-display: swap;
   font-weight: 400 700;
-  src: url("../fonts/inter.woff2") format("woff2");
+  src: url("../fonts/medeo-sans.woff2") format("woff2");
 }
 @font-face {
   font-family: "Non Bureau Extended";
@@ -42,7 +42,7 @@
   --radius-sm: 5px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --font-display: "Non Bureau Extended", "Inter", Arial, sans-serif;
+  --font-display: "Non Bureau Extended", "Medeo Sans", Arial, sans-serif;
   color-scheme: light;
 
   --icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cline x1='5' y1='5' x2='19' y2='19'/%3E%3Cline x1='19' y1='5' x2='5' y2='19'/%3E%3C/svg%3E");
@@ -102,7 +102,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-family: "Medeo Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;

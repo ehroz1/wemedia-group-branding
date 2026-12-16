@@ -3,8 +3,9 @@
 - Владелец не программист: сообщения ему — на русском, простыми словами.
   Английский — только в коде, коммитах и PR.
 - Чистые HTML/CSS/JS без сборки. Дизайн повторяет picta.cc (репозиторий
-  ehroz1/toptop-photo), но шрифты фирменные: Inter (текст) и Non Bureau
-  Extended (заголовки), см. tools/webfonts.py; токены цветов в `:root`,
+  ehroz1/toptop-photo), но шрифты свои: Medeo Sans (текст интерфейса,
+  исходник в source/site-fonts/, OFL) и Non Bureau Extended (заголовки),
+  см. tools/webfonts.py; токены цветов в `:root`,
   тёмная тема через `data-theme` и `prefers-color-scheme`.
 - `assets/`, `downloads/`, `js/data.js` генерирует `tools/build.py` из
   `source/` — руками не править, после изменения исходников пересобрать.

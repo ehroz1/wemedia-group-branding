@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вариант A — Компактная лента · Бренд-кит WE media group</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 64px; }
+  /* Меню платформ: прокрутка вбок с затуханием у края */
+  .nav { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 7px 11px; border-radius: 6px; color: var(--text-muted); white-space: nowrap; font-weight: 600; font-size: 13px; }
+  .nav a:hover, .nav a.is-on { background: var(--soft); color: var(--text); }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 36px 0 24px; flex-wrap: wrap; }
+  .head h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; }
+  .head p { margin: 8px 0 0; max-width: 560px; }
+
+  .brand { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
+  .brand-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .brand-head h2 { font-size: 24px; }
+  .brand-head .muted { font-size: 13px; }
+  .brand-head .acts { margin-left: auto; display: flex; gap: 6px; }
+  .brand-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  .side { border-left: 1px solid var(--border); padding-left: 20px; }
+  .side h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin: 0 0 4px; }
+  .side .font-sample { font-size: 19px; }
+  @media (max-width: 900px) {
+    .brand-body { grid-template-columns: 1fr; }
+    .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 12px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 12px 48px; }
+    .bar { padding: 0 12px; gap: 8px; }
+    .bar-logo { width: 64px; }
+    .brand { padding: 14px; border-radius: 10px; }
+    .brand-head .acts { margin-left: 0; width: 100%; }
+    .logos { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile-row .dot { width: 16px; height: 16px; }
+    .head { padding: 20px 0 8px; }
+    .head .btn-lg { width: 100%; }
+    .pop { left: 8px !important; right: 8px; bottom: 8px; top: auto !important; width: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><a class="bar-logo" href="#" aria-label="Наверх"></a><nav class="nav" id="nav"></nav><span id="theme"></span></header>
+<div class="wrap">
+  <section class="head">
+    <div>
+      <h1 class="display">Бренд-кит WE&nbsp;media&nbsp;group</h1>
+      <p class="muted">Нажмите PNG или SVG под логотипом — файл скачается сразу. Кружки меняют цвет, «⋯» — фон и другие форматы.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" id="all" download><span class="i i-dl"></span>Весь бренд-кит <span class="meta" id="allSize"></span></a>
+  </section>
+  <main id="main"></main>
+</div>
+<script src="../js/data.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const { D, $, el, plural, size, fontRow, themeButton, tile, extrasBlock } = P;
+  $("#theme").replaceWith(themeButton());
+  $("#all").href = "../" + D.zip.url;
+  $("#allSize").textContent = size(D.zip.size);
+
+  for (const b of D.brands) {
+    $("#nav").append(el("a", { href: "#" + b.slug, "data-slug": b.slug, text: b.name }));
+    const nl = b.logos.length, nf = b.fonts.length;
+    const acts = el("div", { class: "acts" }, [
+      b.guide ? el("a", { class: "btn btn-ghost", href: "../" + b.guide.url, target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
+      el("a", { class: "btn btn-ghost", href: "../" + b.zip.url, download: "" }, [el("span", { class: "i i-dl" }), "Всё ZIP", el("span", { class: "meta", text: size(b.zip.size) })]),
+    ]);
+    const side = el("div", { class: "side" }, [el("h3", { text: nf > 1 ? "Шрифты" : "Шрифт" }), ...b.fonts.map((f) => fontRow(f, b.name))]);
+    const ex = extrasBlock(b); if (ex) side.append(ex);
+    $("#main").append(el("section", { class: "brand", id: b.slug, "data-slug": b.slug }, [
+      el("div", { class: "brand-head" }, [el("h2", { class: "display", text: b.name }),
+        el("span", { class: "muted", text: `${nl} ${plural(nl, "логотип", "логотипа", "логотипов")} · ${b.fonts.map((f) => f.family).join(", ")}` }), acts]),
+      el("div", { class: "brand-body" }, [el("div", { class: "logos" }, b.logos.map((l) => tile(l))), side]),
+    ]));
+  }
+  // Активная платформа в меню
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting &&
+    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("is-on", a.dataset.slug === e.target.id))), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll(".brand").forEach((s) => io.observe(s));
+})();
+</script>
+</body>
+</html>

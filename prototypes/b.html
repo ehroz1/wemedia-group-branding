@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вариант B — Одна платформа на экране · Бренд-кит WE media group</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 48px; }
+  .bar .btn-primary .meta { margin-left: 2px; }
+  /* Выбор платформы: логотипы-вкладки, всегда под рукой */
+  .picker { position: sticky; top: 60px; z-index: 20; background: var(--bg); padding: 14px 0 12px; border-bottom: 1px solid var(--border); }
+  .picker-inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .picker-inner::-webkit-scrollbar { display: none; }
+  .pick { flex: 1 0 128px; display: grid; justify-items: center; gap: 6px; padding: 10px 8px 8px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-muted); font-weight: 600; font-size: 12px; }
+  .pick svg { height: 26px; width: 100%; }
+  .pick span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pick[aria-selected="true"] { border-color: var(--text); color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .pick:hover { color: var(--text); }
+
+  .ph { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 24px 0 16px; }
+  .ph h1 { font-size: clamp(26px, 3vw, 36px); }
+  .ph .acts { margin-left: auto; display: flex; gap: 6px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .logos.is-one { grid-template-columns: 1fr; }
+  .logos.is-one .stage { aspect-ratio: 21 / 9; padding: 10% 22%; }
+  .logos.is-one .tile-dl { max-width: 360px; }
+  .panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: sticky; top: 190px; }
+  .panel .font-sample { font-size: 20px; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .panel { position: static; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 12px 40px; }
+    .bar { padding: 0 12px; gap: 8px; }
+    .bar-logo { width: 64px; }
+    .bar .btn-primary span:not(.i):not(.meta) { display: none; }
+    .picker { top: 60px; padding: 10px 0; }
+    .pick { flex: 0 0 104px; padding: 8px 6px 6px; }
+    .pick svg { height: 20px; }
+    .ph { padding: 16px 0 12px; }
+    .ph .acts { margin-left: 0; width: 100%; }
+    .logos { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .logos.is-one { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><a class="bar-logo" href="#" aria-label="Бренд-кит"></a><span class="bar-spacer"></span>
+  <a class="btn btn-primary" id="all" download><span class="i i-dl"></span><span>Весь бренд-кит</span><span class="meta" id="allSize"></span></a><span id="theme"></span></header>
+<div class="wrap">
+  <nav class="picker" aria-label="Платформа"><div class="picker-inner" id="picker" role="tablist"></div></nav>
+  <main id="main"></main>
+</div>
+<script src="../js/data.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const { D, $, el, plural, size, svg, defaultFg, fontRow, themeButton, tile, extrasBlock } = P;
+  $("#theme").replaceWith(themeButton());
+  $("#all").href = "../" + D.zip.url;
+  $("#allSize").textContent = size(D.zip.size);
+
+  function pickers() {
+    $("#picker").replaceChildren(...D.brands.map((b) => el("button", { class: "pick", role: "tab", "data-slug": b.slug, onclick: () => show(b.slug, true),
+      html: svg(b.logos[0], defaultFg(b.logos[0])) + `<span>${b.name}</span>` })));
+  }
+  function show(slug, user) {
+    const b = D.brands.find((x) => x.slug === slug) || D.brands[0];
+    for (const p of document.querySelectorAll(".pick")) p.setAttribute("aria-selected", p.dataset.slug === b.slug);
+    localStorage.setItem("proto-b-brand", b.slug);
+    history.replaceState(null, "", "#" + b.slug);
+    const nl = b.logos.length;
+    const panel = el("aside", { class: "panel" }, [el("h3", { class: "cap", text: b.fonts.length > 1 ? "Шрифты" : "Шрифт" }), ...b.fonts.map((f) => fontRow(f, b.name))]);
+    const ex = extrasBlock(b); if (ex) panel.append(ex);
+    $("#main").replaceChildren(
+      el("div", { class: "ph" }, [el("h1", { class: "display", text: b.name }),
+        el("span", { class: "muted", text: `${nl} ${plural(nl, "логотип", "логотипа", "логотипов")} · ${b.fonts.map((f) => f.family).join(", ")}` }),
+        el("div", { class: "acts" }, [
+          b.guide ? el("a", { class: "btn btn-ghost", href: "../" + b.guide.url, target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
+          el("a", { class: "btn btn-ghost", href: "../" + b.zip.url, download: "" }, [el("span", { class: "i i-dl" }), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
+      el("div", { class: "grid" }, [el("div", { class: "logos" + (nl === 1 ? " is-one" : "") }, b.logos.map(tile)), panel]));
+    if (user) scrollTo({ top: 0 });
+  }
+  pickers();
+  document.addEventListener("themechange", () => { pickers(); show(localStorage.getItem("proto-b-brand")); });
+  show(location.hash.slice(1) || localStorage.getItem("proto-b-brand") || D.brands[0].slug);
+})();
+</script>
+</body>
+</html>
