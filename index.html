@@ -39,7 +39,7 @@
   <section class="hero">
     <p class="hero-kicker">Бренд-кит</p>
     <h1 class="hero-title">Логотипы и&nbsp;шрифты <span class="nowrap">WE media group</span></h1>
-    <p class="hero-tagline">Все медиаплатформы группы в&nbsp;одном месте. Вектор и&nbsp;растр, чёрный, белый и&nbsp;любой свой цвет, с&nbsp;фоном и&nbsp;без&nbsp;— плюс фирменные шрифты.</p>
+    <p class="hero-tagline">Выберите платформу и&nbsp;скачайте логотип в&nbsp;один клик. Нужен другой цвет, фон или формат&nbsp;— нажмите «Настроить».</p>
     <div class="hero-actions">
       <a class="btn btn-primary btn-lg" id="downloadAll" download>
         <span class="icon icon-download" aria-hidden="true"></span>
@@ -47,7 +47,7 @@
         <span class="btn-meta" id="downloadAllSize"></span>
       </a>
     </div>
-    <div class="hero-stats" id="heroStats"></div>
+    <nav class="brand-tiles" id="brandTiles" aria-label="Перейти к платформе"></nav>
   </section>
 
   <main id="brands"></main>
@@ -93,9 +93,13 @@
           <span id="modalDownloadLabel">Скачать</span>
         </button>
         <div class="modal-actions-row">
+          <button type="button" class="btn btn-secondary" id="modalCopyImage" title="Скопировать картинку и вставить в презентацию, документ или чат">
+            <span class="icon icon-copy" aria-hidden="true"></span>
+            <span>Копировать</span>
+          </button>
           <a class="btn btn-secondary" id="modalZip" download>
             <span class="icon icon-layers" aria-hidden="true"></span>
-            <span>Все форматы · ZIP</span>
+            <span>Все · ZIP</span>
           </a>
           <button type="button" class="btn btn-secondary" id="modalCopyLink" title="Ссылка на этот файл">
             <span class="icon icon-link" aria-hidden="true"></span>
