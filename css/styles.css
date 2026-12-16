@@ -349,3 +349,7 @@ html { scroll-padding-top: 100px; }
 .nav .nav-title { display: none; }
 .nav .tab { flex: 1 1 0; max-width: 150px; }
 @media (max-width: 639px) { .nav .tab { flex: 0 0 84px; max-width: none; } }
+/* Логотип WE media group уже есть первой вкладкой — отдельный слева не нужен. */
+.nav-logo { display: none; }
+.nav { padding-left: 10px; }
+@media (max-width: 639px) { .nav { padding-left: 6px; } }
