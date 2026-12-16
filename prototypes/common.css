@@ -1,13 +1,13 @@
 /* Общие стили прототипов: те же токены и шрифты, что у основного сайта. */
 @font-face { font-family: "Medeo Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/medeo-sans.woff2") format("woff2"); }
-@font-face { font-family: "Non Bureau Extended"; font-weight: 900; font-display: swap; src: url("../fonts/nonbureau-extended-black.woff2") format("woff2"); }
+@font-face { font-family: "Medeo Sans Display"; font-weight: 600 800; font-display: swap; src: url("../fonts/medeo-sans-display.woff2") format("woff2"); }
 
 :root {
   --bg: #fafafa; --bg-elevated: #fff; --text: #101114; --text-muted: #6e7180;
   --border: #eaeaee; --border-strong: #d8d9e2; --accent: #101114; --accent-contrast: #fff;
   --soft: #f0f0f2; --stage: #f3f3f5; --stage-dark: #121317;
   --checker-a: #fff; --checker-b: #ececf0;
-  --r: 8px; --display: "Non Bureau Extended", "Medeo Sans", Arial, sans-serif;
+  --r: 8px; --display: "Medeo Sans Display", "Medeo Sans", Arial, sans-serif;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -26,7 +26,7 @@ body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 h1, h2, h3 { margin: 0; }
-.display { font-family: var(--display); font-weight: 900; letter-spacing: -0.02em; }
+.display { font-family: var(--display); font-weight: 750; letter-spacing: -0.025em; }
 .muted { color: var(--text-muted); font-weight: 400; }
 
 /* Иконки — маской, чтобы красились цветом текста. */

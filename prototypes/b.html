@@ -10,24 +10,33 @@
   .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px 56px; }
 
   /* Выбор платформы: логотипы-вкладки */
-  .picker { position: sticky; top: 60px; z-index: 20; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--border); }
-  .picker-in { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .picker { position: sticky; top: 60px; z-index: 20; background: var(--bg); padding: 12px 0; }
+  .picker-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 4px; background: var(--soft); border-radius: 14px; }
   .picker-in::-webkit-scrollbar { display: none; }
-  .pick { flex: 1 0 120px; height: 58px; display: grid; place-items: center; padding: 10px 14px; border-radius: 10px; cursor: pointer;
-    border: 1px solid var(--border); background: var(--bg-elevated); }
-  .pick svg { width: 100%; height: 100%; max-height: 34px; }
-  .pick.tall svg { max-height: 40px; }
-  .pick:hover { border-color: var(--border-strong); }
-  .pick[aria-selected="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  /* Логотипы выровнены по «визуальному весу»: высота ∝ 1/√(ширина/высота),
+     поэтому вытянутые и квадратные знаки выглядят одинаково крупными. */
+  .pick { --k: 1; flex: 1 0 116px; height: 60px; display: grid; place-items: center; padding: 0 12px; border: 0; border-radius: 10px;
+    background: transparent; cursor: pointer; transition: background .15s, box-shadow .15s; }
+  .pick svg { height: calc(var(--h) * var(--k)); width: auto; max-width: 100%; filter: grayscale(1); opacity: .5; transition: opacity .15s, filter .15s; }
+  .pick:hover svg { opacity: .85; }
+  .pick:hover { background: color-mix(in srgb, var(--bg-elevated) 60%, transparent); }
+  .pick[aria-selected="true"] { background: var(--bg-elevated); box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 1px var(--border); }
+  .pick[aria-selected="true"] svg { filter: none; opacity: 1; }
+  .pick:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 
   .ph { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 22px 0 16px; }
   .ph h1 { font-size: clamp(26px, 3vw, 36px); line-height: 1.05; }
   .ph .acts { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
 
   .grid > * { min-width: 0; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
-  .sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 28px 0 10px; }
-  .sec-h:first-child { margin-top: 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: stretch; }
+  .grid .panel { align-self: start; }
+  /* Один логотип: карточка тянется на высоту панели, низ совпадает. */
+  .grid.is-one .logos { grid-template-columns: 1fr; height: 100%; }
+  .grid.is-one .lc { height: 100%; }
+  .grid.is-one .lc .stage { flex: 1; aspect-ratio: auto; min-height: 200px; padding: 6% 20%; }
+  .sec-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin: 32px 0 12px; }
+  .ph + .sec-h { margin-top: 0; }
   .sec-h h2 { font-size: 13px; font-weight: 700; }
   .sec-h p { margin: 2px 0 0; font-size: 13px; }
 
@@ -43,11 +52,9 @@
   .lc-acts .btn-ghost { margin-left: auto; }
   .lc-name { flex: 1; min-width: 0; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lc-name small { display: block; font-weight: 400; color: var(--text-muted); font-size: 12px; }
-  .lc.is-wide { grid-column: 1 / -1; }
-  .lc.is-wide .stage { aspect-ratio: 5 / 2; padding: 7% 22%; }
 
   /* Панель «Скачать» — всегда на виду */
-  .panel { position: sticky; top: 150px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+  .panel { position: sticky; top: 156px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
   .panel-h { display: flex; align-items: center; gap: 10px; }
   .panel-h .stage { width: 84px; aspect-ratio: 4 / 3; padding: 8px; border-radius: 6px; flex-shrink: 0; }
   .panel-h b { display: block; font-size: 15px; line-height: 1.2; }
@@ -60,17 +67,20 @@
   .chip[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
   .sizes { display: flex; gap: 4px; }
   .sizes .btn { flex: 1; }
-  .fmts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .fmt { height: auto; padding: 8px 0; flex-direction: column; gap: 1px; }
-  .fmt small { font-weight: 500; font-size: 10px; opacity: .7; }
+  .fmts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 3px; background: var(--soft); border-radius: 8px; }
+  .fmt { border: 0; background: none; border-radius: 6px; padding: 7px 0; cursor: pointer; font-weight: 700; font-size: 13px; color: var(--text-muted); display: grid; gap: 1px; }
+  .fmt small { font-weight: 500; font-size: 10px; }
+  .fmt[aria-pressed="true"] { background: var(--bg-elevated); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
   .fmt[disabled] { opacity: .35; cursor: not-allowed; }
+  .fmts + .note { margin-top: 6px; }
+  .go .btn-lg { width: 100%; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .note { font-size: 12px; margin: 0; }
 
   /* Шрифты и материалы */
-  .fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
   .fc { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 4px 14px; }
-  .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
   .mc { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
   .mc-img { height: 120px; border-radius: 8px; background: var(--stage); display: grid; place-items: center; overflow: hidden; }
   .mc-img img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; }
@@ -82,20 +92,22 @@
   .sheet-close, .scrim, .hint-m { display: none; }
   @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr; }
+    .grid.is-one .lc .stage { aspect-ratio: 16 / 9; flex: none; }
     .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60; border-radius: 16px 16px 0 0; max-height: 86vh; overflow-y: auto;
       transform: translateY(105%); transition: transform .25s ease; padding-bottom: calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,.18); }
     .panel.is-open { transform: none; }
+    .go { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); margin: 0 -16px calc(-16px - env(safe-area-inset-bottom)); padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+      background: var(--bg-elevated); border-top: 1px solid var(--border); }
     .sheet-close { display: inline-flex; margin-left: auto; }
     .hint-m { display: block; } .hint-d { display: none; }
     .scrim.is-on { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.35); }
-    .lc.is-wide { grid-column: auto; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 12px 40px; }
     .bar { padding: 0 12px; gap: 8px; }
     .bar-logo { width: 64px; }
     .picker-in { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-    .pick { flex: 0 0 104px; height: 48px; padding: 8px 10px; }
+    .pick { --k: .8; flex: 0 0 96px; height: 50px; padding: 0 8px; }
     .ph { padding: 14px 0 10px; }
     .ph .acts { margin-left: 0; }
     .logos { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -126,8 +138,10 @@
   $("#all").href = file(D.zip.url);
   $("#allSize").textContent = size(D.zip.size);
   const NOTE = { png: "слайды", svg: "сайт", jpg: "почта", pdf: "печать", eps: "типограф." };
+  const HINT = { png: "PNG — для презентаций, соцсетей и видео.", svg: "SVG — вектор для сайта и дизайнеров: Figma, Illustrator.",
+    jpg: "JPG — для почты и Word, всегда с фоном.", pdf: "PDF — вектор для печати.", eps: "EPS — вектор для типографии." };
   const grad = (c) => (c.length > 1 ? `linear-gradient(135deg, ${c[0]} 50%, ${c[1]} 50%)` : c[0]);
-  const st = { brand: null, logo: null, fg: null, bg: "none", px: 4000 };
+  const st = { brand: null, logo: null, fg: null, bg: "none", px: 4000, fmt: "png" };
   const narrow = () => matchMedia("(max-width: 960px)").matches;
 
   // Логотип на сцене: выбранный — в цвете и фоне из панели, остальные — как есть.
@@ -141,8 +155,10 @@
 
   function pickers() {
     $("#picker").replaceChildren(...D.brands.map((b) => {
-      const l = b.logos[0];
-      return el("button", { class: "pick" + (l.h / l.w > 0.6 ? " tall" : ""), role: "tab", "data-slug": b.slug, title: b.name, "aria-label": b.name,
+      // Для вкладки — знак без мелкой подписи, если такой есть.
+      const l = b.logos.find((x) => /без подписи/.test(x.name)) || b.logos[0];
+      const h = Math.min(38, 44 / Math.sqrt(l.w / l.h));
+      return el("button", { class: "pick", style: `--h:${h.toFixed(1)}px`, role: "tab", "data-slug": b.slug, title: b.name, "aria-label": b.name,
         "aria-selected": b === st.brand, onclick: () => showBrand(b), html: svg(l, defaultFg(l)) });
     }));
   }
@@ -155,8 +171,7 @@
       onclick: (e) => { e.stopPropagation(); const [a, b] = looks(l); download(l, a, b, fmt, st.px); } },
       [fmt === "png" ? el("span", { class: "i i-dl" }) : null, fmt.toUpperCase()]);
     const fgName = fg(l, f).label + (g !== "none" ? " на «" + bg(l, g).label.toLowerCase() + "»" : "");
-    const wide = st.brand.logos.length === 1;
-    return el("article", { class: "lc" + (wide ? " is-wide" : ""), "data-logo": l.id, "aria-current": l === st.logo, tabindex: 0,
+    return el("article", { class: "lc", "data-logo": l.id, "aria-current": l === st.logo, tabindex: 0,
       onclick: () => select(l, true), onkeydown: (e) => { if (e.key === "Enter") select(l, true); } }, [
       stage,
       el("div", { class: "lc-foot" }, [el("div", { class: "lc-name", title: l.name }, [l.name, el("small", { text: fgName })]),
@@ -170,9 +185,10 @@
     const fmts = formats(l, st.fg, st.bg);
     const pv = el("div", { class: "stage" });
     paintStage(pv, l, st.fg, st.bg);
-    const raster = ["png", "jpg"];
-    const f = ready(l, st.fg, st.bg, "png");
-    const sz = (fmt) => { const r = ready(l, st.fg, st.bg, fmt); return r && (!raster.includes(fmt) || st.px === 4000) ? size(r.size) : NOTE[fmt]; };
+    if (!fmts.includes(st.fmt)) st.fmt = "png";
+    const isRaster = st.fmt === "png" || st.fmt === "jpg";
+    const r = ready(l, st.fg, st.bg, st.fmt);
+    const sz = r && (!isRaster || st.px === 4000) ? size(r.size) : "";
     return el("aside", { class: "panel", id: "panel", "aria-label": "Скачать логотип" }, [
       el("div", { class: "panel-h" }, [pv, el("div", {}, [el("small", { text: "Скачать логотип" }), el("b", { text: l.name })]),
         el("button", { class: "btn btn-icon btn-ghost sheet-close", "aria-label": "Закрыть", onclick: closeSheet }, el("span", { class: "i i-x" }))]),
@@ -180,12 +196,14 @@
         "aria-pressed": p.key === st.fg, onclick: () => { st.fg = p.key; render(); } }, [el("i", { style: `--c:${grad(p.colors)}` }), p.label])))]),
       l.bg.length > 1 ? el("div", {}, [el("div", { class: "cap", text: "Фон" }), el("div", { class: "chips", id: "bgChips" }, l.bg.map((x) => el("button", { class: "chip", "data-key": x.key,
         "aria-pressed": x.key === st.bg, onclick: () => { st.bg = x.key; render(); } }, [el("i", { class: x.color ? "" : "none", style: x.color ? `--c:${x.color}` : "" }), x.label])))]) : null,
-      el("div", {}, [el("div", { class: "cap", text: "Размер PNG и JPG" }), el("div", { class: "sizes" }, [1000, 2000, 4000].map((s) => el("button", { class: "btn btn-sm",
-        "aria-pressed": s === st.px, text: s + " px", onclick: () => { st.px = s; render(); } })))]),
-      el("div", {}, [el("div", { class: "cap", text: "Скачать в формате" }), el("div", { class: "fmts" }, ["png", "svg", "jpg", "pdf", "eps"].map((x) => el("button", {
-        class: "btn fmt" + (x === "png" ? " btn-primary" : ""), "data-fmt": x, disabled: !fmts.includes(x), title: fmts.includes(x) ? "" : "JPG бывает только с фоном — выберите фон выше",
-        onclick: () => download(l, st.fg, st.bg, x, st.px) }, [x.toUpperCase(), el("small", { text: sz(x) })])))]),
-      el("p", { class: "note muted", text: st.bg === "none" ? "PNG и SVG — с прозрачным фоном. Для JPG выберите фон." : "Логотип будет на фоне с фирменным отступом." }),
+      el("div", {}, [el("div", { class: "cap", text: "Формат" }), el("div", { class: "fmts", role: "group", "aria-label": "Формат" }, ["png", "svg", "jpg", "pdf", "eps"].map((x) => el("button", {
+        class: "fmt", "data-fmt": x, "aria-pressed": x === st.fmt, disabled: !fmts.includes(x), title: fmts.includes(x) ? HINT[x] : "JPG бывает только с фоном — выберите фон выше",
+        onclick: () => { st.fmt = x; render(); } }, [x.toUpperCase(), el("small", { text: NOTE[x] })]))),
+        el("p", { class: "note muted", text: HINT[st.fmt] + (st.bg === "none" && st.fmt !== "jpg" ? " Фон прозрачный." : "") })]),
+      isRaster ? el("div", {}, [el("div", { class: "cap", text: "Размер по длинной стороне" }), el("div", { class: "sizes" }, [1000, 2000, 4000].map((x) => el("button", { class: "btn btn-sm",
+        "aria-pressed": x === st.px, text: x + " px", onclick: () => { st.px = x; render(); } })))]) : null,
+      el("div", { class: "go" }, el("button", { class: "btn btn-primary btn-lg", id: "go", onclick: () => download(l, st.fg, st.bg, st.fmt, st.px) },
+        [el("span", { class: "i i-dl" }), `Скачать ${st.fmt.toUpperCase()}` + (sz ? ` · ${sz}` : "")])),
       el("div", { class: "row2" }, [
         el("button", { class: "btn btn-ghost", onclick: copyImage }, "Копировать картинку"),
         el("a", { class: "btn btn-ghost", href: file(l.zip.url), download: "", title: "Все цвета и форматы одним архивом" }, ["Всё · ZIP", el("span", { class: "meta", text: size(l.zip.size) })]),
@@ -236,17 +254,14 @@
         el("div", { class: "acts" }, [
           b.guide ? el("a", { class: "btn btn-ghost", href: file(b.guide.url), target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
           el("a", { class: "btn btn-ghost", href: file(b.zip.url), download: "" }, [el("span", { class: "i i-dl" }), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
-      el("div", { class: "grid" }, [
-        el("div", {}, [
-          el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Логотипы" }), el("p", { class: "muted hint-d", text: "PNG и SVG — скачать как на картинке. Другой цвет, фон или формат — «Настроить»." }),
-            el("p", { class: "muted hint-m", text: "PNG и SVG — как на картинке. Другой цвет, фон или формат — нажмите на логотип." })])]),
-          el("div", { class: "logos" }, b.logos.map(logoCard)),
-          el("div", { class: "sec-h" }, [el("h2", { text: b.fonts.length > 1 ? "Шрифты" : "Шрифт" })]),
-          el("div", { class: "fonts" }, b.fonts.map((f) => el("div", { class: "fc" }, fontRow(f, b.name)))),
-          ...materials(b),
-        ]),
-        panel(),
-      ]));
+      el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Логотипы" }), el("p", { class: "muted hint-d", text: "PNG и SVG — скачать как на картинке. Другой цвет, фон или формат — «Настроить»." }),
+        el("p", { class: "muted hint-m", text: "PNG и SVG — как на картинке. Другой цвет, фон или формат — нажмите на логотип." })])]),
+      // Логотипы и панель — одна строка: общий верх и общий низ.
+      el("div", { class: "grid" + (nl === 1 ? " is-one" : "") }, [el("div", { class: "logos" }, b.logos.map(logoCard)), panel()]),
+      // Шрифты и материалы — на всю ширину.
+      el("div", { class: "sec-h" }, [el("h2", { text: b.fonts.length > 1 ? "Шрифты" : "Шрифт" })]),
+      el("div", { class: "fonts" }, b.fonts.map((f) => el("div", { class: "fc" }, fontRow(f, b.name)))),
+      ...materials(b));
     if (sheetOpen) { $("#panel").classList.add("is-open"); }
     scrollTo({ top: scrollY0 });
   }

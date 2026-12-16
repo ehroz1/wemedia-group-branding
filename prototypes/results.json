@@ -27,8 +27,8 @@
    "variant": "current",
    "task": "T1",
    "clicks": 2,
-   "scrollPx": 12,
-   "scrollScreens": 0.01,
+   "scrollPx": 0,
+   "scrollScreens": 0,
    "noMenuScreens": 5.1,
    "file": "office_black.png",
    "ok": true,
@@ -169,14 +169,14 @@
    "device": "desktop",
    "variant": "b",
    "task": "T2",
-   "clicks": 3,
+   "clicks": 4,
    "scrollPx": 0,
    "scrollScreens": 0,
    "noMenuScreens": null,
    "file": "the-tech_white.svg",
    "ok": true,
    "pageScreens": 1,
-   "seconds": 7.9
+   "seconds": 10.6
   },
   {
    "device": "desktop",
@@ -208,14 +208,14 @@
    "device": "desktop",
    "variant": "b",
    "task": "T5",
-   "clicks": 4,
+   "clicks": 5,
    "scrollPx": 0,
    "scrollScreens": 0,
    "noMenuScreens": null,
    "file": "we-project_white-on-black.jpg",
    "ok": true,
    "pageScreens": 1,
-   "seconds": 10.6
+   "seconds": 13.3
   },
   {
    "device": "desktop",
@@ -429,14 +429,14 @@
    "device": "mobile",
    "variant": "b",
    "task": "T2",
-   "clicks": 4,
+   "clicks": 5,
    "scrollPx": 0,
    "scrollScreens": 0,
    "noMenuScreens": null,
    "file": "the-tech_white.svg",
    "ok": true,
    "pageScreens": 1,
-   "seconds": 10.6
+   "seconds": 13.3
   },
   {
    "device": "mobile",
@@ -456,26 +456,26 @@
    "variant": "b",
    "task": "T4",
    "clicks": 2,
-   "scrollPx": 879,
-   "scrollScreens": 1.04,
+   "scrollPx": 889,
+   "scrollScreens": 1.05,
    "noMenuScreens": null,
    "file": "reels_overlay_white.png",
    "ok": true,
    "pageScreens": 2.2,
-   "seconds": 6.5
+   "seconds": 6.6
   },
   {
    "device": "mobile",
    "variant": "b",
    "task": "T5",
-   "clicks": 5,
+   "clicks": 6,
    "scrollPx": 0,
    "scrollScreens": 0,
    "noMenuScreens": null,
    "file": "we-project_white-on-black.jpg",
    "ok": true,
    "pageScreens": 1.1,
-   "seconds": 13.3
+   "seconds": 15.9
   },
   {
    "device": "mobile",

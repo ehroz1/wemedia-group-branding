@@ -38,10 +38,10 @@ const PATHS = {
   b: {
     url: "prototypes/b.html",
     T1: [{ click: '.pick[data-slug="office"]' }, { click: '.lc >> nth=0 >> [data-act="png"]' }],
-    T2: (m) => [{ click: '.pick[data-slug="the-tech"]' }, ...(m ? [{ click: ".lc >> nth=0" }] : []), { click: '#fgChips [data-key="white"]' }, { click: '.fmts [data-fmt="svg"]' }],
+    T2: (m) => [{ click: '.pick[data-slug="the-tech"]' }, ...(m ? [{ click: ".lc >> nth=0" }] : []), { click: '#fgChips [data-key="white"]' }, { click: '.fmts [data-fmt="svg"]' }, { click: "#go" }],
     T3: [{ click: '.pick[data-slug="gorod24"]' }, { click: ".fc .font-row a.btn" }],
     T4: [{ click: '.pick[data-slug="edubridge"]' }, { click: '.mc[data-item="reels"] a:has-text("Белый")' }],
-    T5: (m) => [{ click: '.pick[data-slug="we-project"]' }, ...(m ? [{ click: ".lc >> nth=0" }] : []), { click: '#fgChips [data-key="white"]' }, { click: '#bgChips [data-key="black"]' }, { click: '.fmts [data-fmt="jpg"]' }],
+    T5: (m) => [{ click: '.pick[data-slug="we-project"]' }, ...(m ? [{ click: ".lc >> nth=0" }] : []), { click: '#fgChips [data-key="white"]' }, { click: '#bgChips [data-key="black"]' }, { click: '.fmts [data-fmt="jpg"]' }, { click: "#go" }],
   },
   c: {
     url: "prototypes/c.html",

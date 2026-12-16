@@ -44,6 +44,14 @@ def main():
     buf.seek(0)
     text = TTFont(buf)
     save_subset(text, OUT / "medeo-sans.woff2")
+    # Заголовки прототипов: Medeo Sans Display — тот же шрифт с оптическим
+    # размером 32 (плотнее для крупного текста), жирность 600–800.
+    disp = TTFont(SITE / "MedeoSans" / "MedeoSans[opsz,wght].ttf")
+    disp = instancer.instantiateVariableFont(disp, {"opsz": 32, "wght": (600, 800)})
+    buf = io.BytesIO()
+    disp.save(buf)
+    buf.seek(0)
+    save_subset(TTFont(buf), OUT / "medeo-sans-display.woff2")
     for style in ("Bold", "Black"):
         save_subset(TTFont(SRC / f"NonBureauExtended-{style}.otf"), OUT / f"nonbureau-extended-{style.lower()}.woff2")
 
