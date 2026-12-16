@@ -305,7 +305,7 @@
       el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Логотипы" }), el("p", { class: "muted hint-d", text: "Нажмите на логотип — справа появятся цвет, фон, формат и кнопка «Скачать»." }),
         el("p", { class: "muted hint-m", text: "Нажмите на логотип — откроются цвет, фон, формат и кнопка «Скачать»." })])]),
       // Логотипы и панель — одна строка: общий верх и общий низ.
-      el("div", { class: "grid" + (nl === 1 ? " is-one" : "") }, [el("div", { class: "logos" }, b.logos.map(logoCard)), panel()]),
+      el("div", { class: "grid" }, [el("div", { class: "logos" }, b.logos.map(logoCard)), panel()]),
       // Шрифты и материалы — на всю ширину.
       el("div", { class: "sec-h" }, [el("h2", { text: b.fonts.length > 1 ? "Шрифты" : "Шрифт" })]),
       el("div", { class: "fonts" }, b.fonts.map((f) => el("div", { class: "fc" }, fontRow(f, b.name)))),
