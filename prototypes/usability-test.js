@@ -37,12 +37,11 @@ const PATHS = {
   },
   b: {
     url: "prototypes/b.html",
-    T1: [{ click: '.pick[data-slug="office"]' }, { click: '[data-act="png"]' }],
-    T2: [{ click: '.pick[data-slug="the-tech"]' }, { click: '.tile >> nth=0 >> .dot[data-key="white"]' }, { click: '.tile >> nth=0 >> [data-act="svg"]' }],
-    T3: [{ click: '.pick[data-slug="gorod24"]' }, { click: ".panel .font-row a.btn" }],
-    T4: [{ click: '.pick[data-slug="edubridge"]' }, { click: "summary.more-row >> nth=0" }, { click: '.more-li >> nth=0 >> a:has-text("Белый")' }],
-    T5: [{ click: '.pick[data-slug="we-project"]' }, { click: '.tile >> nth=0 >> .dot[data-key="white"]' }, { click: '.tile >> nth=0 >> [data-act="more"]' },
-      { click: '.pop .dot[aria-label="Чёрный"]' }, { click: '.pop [data-fmt="jpg"]' }],
+    T1: [{ click: '.pick[data-slug="office"]' }, { click: '.lc >> nth=0 >> [data-act="png"]' }],
+    T2: (m) => [{ click: '.pick[data-slug="the-tech"]' }, ...(m ? [{ click: ".lc >> nth=0" }] : []), { click: '#fgChips [data-key="white"]' }, { click: '.fmts [data-fmt="svg"]' }],
+    T3: [{ click: '.pick[data-slug="gorod24"]' }, { click: ".fc .font-row a.btn" }],
+    T4: [{ click: '.pick[data-slug="edubridge"]' }, { click: '.mc[data-item="reels"] a:has-text("Белый")' }],
+    T5: (m) => [{ click: '.pick[data-slug="we-project"]' }, ...(m ? [{ click: ".lc >> nth=0" }] : []), { click: '#fgChips [data-key="white"]' }, { click: '#bgChips [data-key="black"]' }, { click: '.fmts [data-fmt="jpg"]' }],
   },
   c: {
     url: "prototypes/c.html",

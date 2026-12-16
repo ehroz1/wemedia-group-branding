@@ -4,92 +4,287 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Вариант B — Одна платформа на экране · Бренд-кит WE media group</title>
-<meta name="claude:search" content="Прототип B бренд-кита WE media group: платформы выбираются вкладками-логотипами, на экране только выбранная платформа с логотипами, шрифтами и материалами.">
+<meta name="claude:search" content="Прототип B бренд-кита WE media group: платформы выбираются вкладками-логотипами, справа панель скачивания с цветом, фоном, размером и форматом, ниже шрифты и шаблоны для видео.">
 <link rel="stylesheet" href="common.css">
 <style>
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 48px; }
-  .bar .btn-primary .meta { margin-left: 2px; }
-  /* Выбор платформы: логотипы-вкладки, всегда под рукой */
-  .picker { position: sticky; top: 60px; z-index: 20; background: var(--bg); padding: 14px 0 12px; border-bottom: 1px solid var(--border); }
-  .picker-inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-  .picker-inner::-webkit-scrollbar { display: none; }
-  .pick { flex: 1 0 128px; display: grid; justify-items: center; gap: 6px; padding: 10px 8px 8px; border-radius: 10px; cursor: pointer;
-    border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-muted); font-weight: 600; font-size: 12px; }
-  .pick svg { height: 26px; width: 100%; }
-  .pick span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pick[aria-selected="true"] { border-color: var(--text); color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
-  .pick:hover { color: var(--text); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px 56px; }
 
-  .ph { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 24px 0 16px; }
-  .ph h1 { font-size: clamp(26px, 3vw, 36px); }
-  .ph .acts { margin-left: auto; display: flex; gap: 6px; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
-  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-  .logos.is-one { grid-template-columns: 1fr; }
-  .logos.is-one .stage { aspect-ratio: 21 / 9; padding: 10% 22%; }
-  .logos.is-one .tile-dl { max-width: 360px; }
-  .panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: sticky; top: 190px; }
-  .panel .font-sample { font-size: 20px; }
-  @media (max-width: 900px) {
+  /* Выбор платформы: логотипы-вкладки */
+  .picker { position: sticky; top: 60px; z-index: 20; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .picker-in { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .picker-in::-webkit-scrollbar { display: none; }
+  .pick { flex: 1 0 120px; height: 58px; display: grid; place-items: center; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg-elevated); }
+  .pick svg { width: 100%; height: 100%; max-height: 34px; }
+  .pick.tall svg { max-height: 40px; }
+  .pick:hover { border-color: var(--border-strong); }
+  .pick[aria-selected="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+
+  .ph { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 22px 0 16px; }
+  .ph h1 { font-size: clamp(26px, 3vw, 36px); line-height: 1.05; }
+  .ph .acts { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .grid > * { min-width: 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+  .sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 28px 0 10px; }
+  .sec-h:first-child { margin-top: 0; }
+  .sec-h h2 { font-size: 13px; font-weight: 700; }
+  .sec-h p { margin: 2px 0 0; font-size: 13px; }
+
+  /* Карточки логотипов: нажал — выбрал для панели справа */
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .lc { position: relative; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 8px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; transition: border-color .15s; }
+  .lc:hover { border-color: var(--border-strong); }
+  .lc[aria-current="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .lc .stage { border-radius: 8px; }
+  .lc-foot { display: grid; gap: 8px; padding: 0 4px 2px; min-width: 0; }
+  .lc-acts { display: flex; gap: 6px; }
+  .lc-acts .btn-ghost { margin-left: auto; }
+  .lc-name { flex: 1; min-width: 0; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lc-name small { display: block; font-weight: 400; color: var(--text-muted); font-size: 12px; }
+  .lc.is-wide { grid-column: 1 / -1; }
+  .lc.is-wide .stage { aspect-ratio: 5 / 2; padding: 7% 22%; }
+
+  /* Панель «Скачать» — всегда на виду */
+  .panel { position: sticky; top: 150px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
+  .panel-h { display: flex; align-items: center; gap: 10px; }
+  .panel-h .stage { width: 84px; aspect-ratio: 4 / 3; padding: 8px; border-radius: 6px; flex-shrink: 0; }
+  .panel-h b { display: block; font-size: 15px; line-height: 1.2; }
+  .panel-h small { color: var(--text-muted); font-size: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 5px; border-radius: 99px; border: 1px solid var(--border-strong);
+    background: var(--bg-elevated); cursor: pointer; font-size: 12px; font-weight: 600; }
+  .chip i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--c); flex-shrink: 0; }
+  .chip i.none { background: conic-gradient(#ddd 25%, #fff 0 50%, #ddd 0 75%, #fff 0) 0 0 / 8px 8px; }
+  .chip[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .sizes { display: flex; gap: 4px; }
+  .sizes .btn { flex: 1; }
+  .fmts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .fmt { height: auto; padding: 8px 0; flex-direction: column; gap: 1px; }
+  .fmt small { font-weight: 500; font-size: 10px; opacity: .7; }
+  .fmt[disabled] { opacity: .35; cursor: not-allowed; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .note { font-size: 12px; margin: 0; }
+
+  /* Шрифты и материалы */
+  .fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .fc { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 4px 14px; }
+  .mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .mc { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .mc-img { height: 120px; border-radius: 8px; background: var(--stage); display: grid; place-items: center; overflow: hidden; }
+  .mc-img img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; }
+  .mc-name { font-weight: 600; font-size: 13px; padding: 0 4px; }
+  .mc-name small { display: block; font-weight: 400; color: var(--text-muted); font-size: 12px; }
+  .mc .chips { padding: 0 4px 4px; gap: 4px; margin-top: auto; }
+
+  /* Телефон: панель — выезжающий снизу лист */
+  .sheet-close, .scrim, .hint-m { display: none; }
+  @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr; }
-    .panel { position: static; }
+    .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60; border-radius: 16px 16px 0 0; max-height: 86vh; overflow-y: auto;
+      transform: translateY(105%); transition: transform .25s ease; padding-bottom: calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,.18); }
+    .panel.is-open { transform: none; }
+    .sheet-close { display: inline-flex; margin-left: auto; }
+    .hint-m { display: block; } .hint-d { display: none; }
+    .scrim.is-on { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.35); }
+    .lc.is-wide { grid-column: auto; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 12px 40px; }
     .bar { padding: 0 12px; gap: 8px; }
     .bar-logo { width: 64px; }
-    .bar .btn-primary span:not(.i):not(.meta) { display: none; }
-    .picker { top: 60px; padding: 10px 0; }
-    .pick { flex: 0 0 104px; padding: 8px 6px 6px; }
-    .pick svg { height: 20px; }
-    .ph { padding: 16px 0 12px; }
-    .ph .acts { margin-left: 0; width: 100%; }
-    .logos { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .logos.is-one { grid-template-columns: 1fr; }
+    .picker-in { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .pick { flex: 0 0 104px; height: 48px; padding: 8px 10px; }
+    .ph { padding: 14px 0 10px; }
+    .ph .acts { margin-left: 0; }
+    .logos { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lc { padding: 6px; }
+    .lc .btn-sm { padding: 0 7px; }
+    .lc-acts .btn-ghost { display: none; }
+    .logos, .mats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mats { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mc-img { height: 96px; }
   }
+  @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
 </style>
 </head>
 <body>
 <header class="bar"><a class="bar-logo" href="#" aria-label="Бренд-кит"></a><span class="bar-spacer"></span>
   <a class="btn btn-primary" id="all" download><span class="i i-dl"></span><span>Весь бренд-кит</span><span class="meta" id="allSize"></span></a><span id="theme"></span></header>
 <div class="wrap">
-  <nav class="picker" aria-label="Платформа"><div class="picker-inner" id="picker" role="tablist"></div></nav>
+  <nav class="picker" aria-label="Платформа"><div class="picker-in" id="picker" role="tablist"></div></nav>
   <main id="main"></main>
 </div>
+<div class="scrim" id="scrim"></div>
 <script src="../js/data.js"></script>
 <script src="common.js"></script>
 <script>
-(function () {
-  const { D, $, el, plural, size, svg, defaultFg, fontRow, themeButton, tile, extrasBlock } = P;
+{
+  const { D, $, el, plural, size, fg, bg, defaultFg, stageColor, svg, formats, ready, download, fontRow, themeButton, file } = P;
   $("#theme").replaceWith(themeButton());
-  $("#all").href = P.file(D.zip.url);
+  $("#all").href = file(D.zip.url);
   $("#allSize").textContent = size(D.zip.size);
+  const NOTE = { png: "слайды", svg: "сайт", jpg: "почта", pdf: "печать", eps: "типограф." };
+  const grad = (c) => (c.length > 1 ? `linear-gradient(135deg, ${c[0]} 50%, ${c[1]} 50%)` : c[0]);
+  const st = { brand: null, logo: null, fg: null, bg: "none", px: 4000 };
+  const narrow = () => matchMedia("(max-width: 960px)").matches;
+
+  // Логотип на сцене: выбранный — в цвете и фоне из панели, остальные — как есть.
+  function paintStage(stage, logo, fgKey, bgKey) {
+    stage.innerHTML = svg(logo, fgKey);
+    const b = bg(logo, bgKey).color;
+    stage.classList.toggle("is-checker", false);
+    stage.style.background = b || stageColor(logo, fgKey, "none");
+  }
+  const looks = (l) => (l === st.logo ? [st.fg, st.bg] : [defaultFg(l), "none"]);
 
   function pickers() {
-    $("#picker").replaceChildren(...D.brands.map((b) => el("button", { class: "pick", role: "tab", "data-slug": b.slug, onclick: () => show(b.slug, true),
-      html: svg(b.logos[0], defaultFg(b.logos[0])) + `<span>${b.name}</span>` })));
+    $("#picker").replaceChildren(...D.brands.map((b) => {
+      const l = b.logos[0];
+      return el("button", { class: "pick" + (l.h / l.w > 0.6 ? " tall" : ""), role: "tab", "data-slug": b.slug, title: b.name, "aria-label": b.name,
+        "aria-selected": b === st.brand, onclick: () => showBrand(b), html: svg(l, defaultFg(l)) });
+    }));
   }
-  function show(slug, user) {
-    const b = D.brands.find((x) => x.slug === slug) || D.brands[0];
-    for (const p of document.querySelectorAll(".pick")) p.setAttribute("aria-selected", p.dataset.slug === b.slug);
-    localStorage.setItem("proto-b-brand", b.slug);
-    history.replaceState(null, "", "#" + b.slug);
-    const nl = b.logos.length;
-    const panel = el("aside", { class: "panel" }, [el("h3", { class: "cap", text: b.fonts.length > 1 ? "Шрифты" : "Шрифт" }), ...b.fonts.map((f) => fontRow(f, b.name))]);
-    const ex = extrasBlock(b); if (ex) panel.append(ex);
+
+  function logoCard(l) {
+    const stage = el("div", { class: "stage" });
+    const [f, g] = looks(l);
+    paintStage(stage, l, f, g);
+    const quick = (fmt) => el("button", { class: "btn btn-sm" + (fmt === "png" ? " btn-primary" : ""), "data-act": fmt, title: `Скачать ${fmt.toUpperCase()} — как на картинке`,
+      onclick: (e) => { e.stopPropagation(); const [a, b] = looks(l); download(l, a, b, fmt, st.px); } },
+      [fmt === "png" ? el("span", { class: "i i-dl" }) : null, fmt.toUpperCase()]);
+    const fgName = fg(l, f).label + (g !== "none" ? " на «" + bg(l, g).label.toLowerCase() + "»" : "");
+    const wide = st.brand.logos.length === 1;
+    return el("article", { class: "lc" + (wide ? " is-wide" : ""), "data-logo": l.id, "aria-current": l === st.logo, tabindex: 0,
+      onclick: () => select(l, true), onkeydown: (e) => { if (e.key === "Enter") select(l, true); } }, [
+      stage,
+      el("div", { class: "lc-foot" }, [el("div", { class: "lc-name", title: l.name }, [l.name, el("small", { text: fgName })]),
+        el("div", { class: "lc-acts" }, [quick("png"), quick("svg"),
+          el("button", { class: "btn btn-sm btn-ghost", "data-act": "set", text: "Настроить", onclick: (e) => { e.stopPropagation(); select(l, true); } })])]),
+    ]);
+  }
+
+  function panel() {
+    const l = st.logo;
+    const fmts = formats(l, st.fg, st.bg);
+    const pv = el("div", { class: "stage" });
+    paintStage(pv, l, st.fg, st.bg);
+    const raster = ["png", "jpg"];
+    const f = ready(l, st.fg, st.bg, "png");
+    const sz = (fmt) => { const r = ready(l, st.fg, st.bg, fmt); return r && (!raster.includes(fmt) || st.px === 4000) ? size(r.size) : NOTE[fmt]; };
+    return el("aside", { class: "panel", id: "panel", "aria-label": "Скачать логотип" }, [
+      el("div", { class: "panel-h" }, [pv, el("div", {}, [el("small", { text: "Скачать логотип" }), el("b", { text: l.name })]),
+        el("button", { class: "btn btn-icon btn-ghost sheet-close", "aria-label": "Закрыть", onclick: closeSheet }, el("span", { class: "i i-x" }))]),
+      el("div", {}, [el("div", { class: "cap", text: "Цвет" }), el("div", { class: "chips", id: "fgChips" }, l.fg.map((p) => el("button", { class: "chip", "data-key": p.key,
+        "aria-pressed": p.key === st.fg, onclick: () => { st.fg = p.key; render(); } }, [el("i", { style: `--c:${grad(p.colors)}` }), p.label])))]),
+      l.bg.length > 1 ? el("div", {}, [el("div", { class: "cap", text: "Фон" }), el("div", { class: "chips", id: "bgChips" }, l.bg.map((x) => el("button", { class: "chip", "data-key": x.key,
+        "aria-pressed": x.key === st.bg, onclick: () => { st.bg = x.key; render(); } }, [el("i", { class: x.color ? "" : "none", style: x.color ? `--c:${x.color}` : "" }), x.label])))]) : null,
+      el("div", {}, [el("div", { class: "cap", text: "Размер PNG и JPG" }), el("div", { class: "sizes" }, [1000, 2000, 4000].map((s) => el("button", { class: "btn btn-sm",
+        "aria-pressed": s === st.px, text: s + " px", onclick: () => { st.px = s; render(); } })))]),
+      el("div", {}, [el("div", { class: "cap", text: "Скачать в формате" }), el("div", { class: "fmts" }, ["png", "svg", "jpg", "pdf", "eps"].map((x) => el("button", {
+        class: "btn fmt" + (x === "png" ? " btn-primary" : ""), "data-fmt": x, disabled: !fmts.includes(x), title: fmts.includes(x) ? "" : "JPG бывает только с фоном — выберите фон выше",
+        onclick: () => download(l, st.fg, st.bg, x, st.px) }, [x.toUpperCase(), el("small", { text: sz(x) })])))]),
+      el("p", { class: "note muted", text: st.bg === "none" ? "PNG и SVG — с прозрачным фоном. Для JPG выберите фон." : "Логотип будет на фоне с фирменным отступом." }),
+      el("div", { class: "row2" }, [
+        el("button", { class: "btn btn-ghost", onclick: copyImage }, "Копировать картинку"),
+        el("a", { class: "btn btn-ghost", href: file(l.zip.url), download: "", title: "Все цвета и форматы одним архивом" }, ["Всё · ZIP", el("span", { class: "meta", text: size(l.zip.size) })]),
+      ]),
+    ]);
+  }
+
+  async function copyImage() {
+    try {
+      const svgText = svg(st.logo, st.fg).replace("<svg ", `<svg width="${Math.round(st.logo.w * 2)}" height="${Math.round(st.logo.h * 2)}" `);
+      const img = new Image();
+      await new Promise((r, j) => { img.onload = r; img.onerror = j; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText); });
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const ctx = c.getContext("2d");
+      const b = bg(st.logo, st.bg).color; if (b) { ctx.fillStyle = b; ctx.fillRect(0, 0, c.width, c.height); }
+      ctx.drawImage(img, 0, 0);
+      const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      P.toast("Скопировано — вставьте в презентацию или чат");
+    } catch (e) { P.toast("Браузер не дал скопировать — скачайте PNG"); }
+  }
+
+  function materials(b) {
+    const out = [];
+    if (b.video) out.push(el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Шаблоны для видео" }),
+      el("p", { class: "muted", text: "Прозрачный PNG размером с кадр — положите на верхнюю дорожку в монтажке." })]),
+      el("a", { class: "btn btn-sm btn-ghost", href: file(b.video.zip.url), download: "" }, [el("span", { class: "i i-dl" }), "Все · ZIP", el("span", { class: "meta", text: size(b.video.zip.size) })])]),
+      el("div", { class: "mats" }, b.video.items.map((v) => el("article", { class: "mc", "data-item": v.id }, [
+        el("div", { class: "mc-img", style: v.logoOnly ? "background:#121317" : "" }, el("img", { src: "../" + v.preview, alt: v.name, loading: "lazy" })),
+        el("div", { class: "mc-name" }, [v.name, el("small", { text: v.size })]),
+        el("div", { class: "chips" }, v.files.map((f) => el("a", { class: "btn btn-sm" + (f.key === "guide" ? " btn-ghost" : ""), href: file(f.url), download: "",
+          title: f.key === "guide" ? "Схема зон — для проверки, в видео не вставлять" : "Скачать · " + size(f.size), text: f.key === "guide" ? "Схема" : f.label })))]))));
+    if (b.extras) out.push(el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: b.extras.title }), el("p", { class: "muted", text: b.extras.lead })]),
+      el("a", { class: "btn btn-sm btn-ghost", href: file(b.extras.zip.url), download: "" }, [el("span", { class: "i i-dl" }), "Всё · ZIP", el("span", { class: "meta", text: size(b.extras.zip.size) })])]),
+      el("div", { class: "mats" }, b.extras.items.map((x) => el("article", { class: "mc" }, [
+        el("div", { class: "mc-img", style: `background:${x.bg}` }, el("img", { src: "../" + x.preview, alt: x.name, loading: "lazy" })),
+        el("div", { class: "mc-name" }, [x.name, el("small", { text: x.note })]),
+        el("div", { class: "chips" }, x.files.map((f) => el("a", { class: "btn btn-sm", href: file(f.url), download: "", title: size(f.size), text: f.label })))]))));
+    return out;
+  }
+
+  function render() {
+    const b = st.brand, nl = b.logos.length;
+    const scrollY0 = scrollY;
     $("#main").replaceChildren(
       el("div", { class: "ph" }, [el("h1", { class: "display", text: b.name }),
         el("span", { class: "muted", text: `${nl} ${plural(nl, "логотип", "логотипа", "логотипов")} · ${b.fonts.map((f) => f.family).join(", ")}` }),
         el("div", { class: "acts" }, [
-          b.guide ? el("a", { class: "btn btn-ghost", href: P.file(b.guide.url), target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
-          el("a", { class: "btn btn-ghost", href: P.file(b.zip.url), download: "" }, [el("span", { class: "i i-dl" }), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
-      el("div", { class: "grid" }, [el("div", { class: "logos" + (nl === 1 ? " is-one" : "") }, b.logos.map(tile)), panel]));
-    if (user) scrollTo({ top: 0 });
+          b.guide ? el("a", { class: "btn btn-ghost", href: file(b.guide.url), target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
+          el("a", { class: "btn btn-ghost", href: file(b.zip.url), download: "" }, [el("span", { class: "i i-dl" }), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
+      el("div", { class: "grid" }, [
+        el("div", {}, [
+          el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Логотипы" }), el("p", { class: "muted hint-d", text: "PNG и SVG — скачать как на картинке. Другой цвет, фон или формат — «Настроить»." }),
+            el("p", { class: "muted hint-m", text: "PNG и SVG — как на картинке. Другой цвет, фон или формат — нажмите на логотип." })])]),
+          el("div", { class: "logos" }, b.logos.map(logoCard)),
+          el("div", { class: "sec-h" }, [el("h2", { text: b.fonts.length > 1 ? "Шрифты" : "Шрифт" })]),
+          el("div", { class: "fonts" }, b.fonts.map((f) => el("div", { class: "fc" }, fontRow(f, b.name)))),
+          ...materials(b),
+        ]),
+        panel(),
+      ]));
+    if (sheetOpen) { $("#panel").classList.add("is-open"); }
+    scrollTo({ top: scrollY0 });
   }
-  pickers();
-  document.addEventListener("themechange", () => { pickers(); show(localStorage.getItem("proto-b-brand")); });
-  show(location.hash.slice(1) || localStorage.getItem("proto-b-brand") || D.brands[0].slug);
-})();
+
+  let sheetOpen = false;
+  function openSheet() { sheetOpen = true; $("#panel").classList.add("is-open"); $("#scrim").classList.add("is-on"); }
+  function closeSheet() { sheetOpen = false; const p = $("#panel"); if (p) p.classList.remove("is-open"); $("#scrim").classList.remove("is-on"); }
+  $("#scrim").addEventListener("click", closeSheet);
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSheet();
+    if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+      const i = D.brands.indexOf(st.brand) + (e.key === "ArrowRight" ? 1 : -1);
+      if (D.brands[i]) showBrand(D.brands[i]);
+    }
+  });
+
+  function select(l, byUser) {
+    if (l !== st.logo) Object.assign(st, { logo: l, fg: defaultFg(l), bg: "none" });
+    render();
+    if (byUser && narrow()) openSheet();
+  }
+  function showBrand(b) {
+    closeSheet();
+    st.brand = b;
+    Object.assign(st, { logo: b.logos[0], fg: defaultFg(b.logos[0]), bg: "none" });
+    try { localStorage.setItem("proto-b-brand", b.slug); } catch (e) {}
+    history.replaceState(null, "", "#" + b.slug);
+    pickers();
+    const on = document.querySelector('.pick[aria-selected="true"]');
+    if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+    render();
+    scrollTo({ top: 0 });
+  }
+  document.addEventListener("themechange", () => { st.fg = defaultFg(st.logo); pickers(); render(); });
+  let start = location.hash.slice(1);
+  try { start = start || localStorage.getItem("proto-b-brand"); } catch (e) {}
+  showBrand(D.brands.find((x) => x.slug === start) || D.brands[0]);
+}
 </script>
 </body>
 </html>
