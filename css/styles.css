@@ -353,3 +353,9 @@ html { scroll-padding-top: 100px; }
 .nav-logo { display: none; }
 .nav { padding-left: 10px; }
 @media (max-width: 639px) { .nav { padding-left: 6px; } }
+
+/* Без прозрачности: плавающие панели сплошного цвета. */
+.nav, .tabs, .dock, .toast, .nav.glass, .dock.glass, .toast.glass { background: var(--card); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lens { background: var(--stage); }
+:root[data-theme="dark"] .lens { background: #3a3a3c; }
+.stage-tag { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
