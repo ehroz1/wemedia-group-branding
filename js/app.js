@@ -227,11 +227,11 @@
   // ---------- Данные интерфейса ----------
   // Форматы простыми словами: куда будете вставлять логотип.
   const USES = [
-    { fmt: "png", icon: "image", color: "#0a84ff", title: "Презентация и соцсети", sub: "PNG · картинка" },
-    { fmt: "svg", icon: "globe", color: "#30b565", title: "Сайт и дизайн", sub: "SVG · не теряет чёткость" },
-    { fmt: "pdf", icon: "print", color: "#ff8a1f", title: "Печать", sub: "PDF · вектор" },
-    { fmt: "jpg", icon: "mail", color: "#ff4f7b", title: "Почта и Word", sub: "JPG · всегда с фоном" },
-    { fmt: "eps", icon: "layers", color: "#8a5cf6", title: "Типография", sub: "EPS · вектор" },
+    { fmt: "png", icon: "image", color: "#0a84ff", title: "PNG", sub: "" },
+    { fmt: "svg", icon: "globe", color: "#30b565", title: "SVG", sub: "" },
+    { fmt: "pdf", icon: "print", color: "#ff8a1f", title: "PDF", sub: "" },
+    { fmt: "jpg", icon: "mail", color: "#ff4f7b", title: "JPG", sub: "" },
+    { fmt: "eps", icon: "layers", color: "#8a5cf6", title: "EPS", sub: "" },
   ];
   const SIZES = [[1000, "Малый"], [2000, "Средний"], [4000, "Большой"]];
   const grad = (c) => (c.length > 1 ? `linear-gradient(135deg, ${c[0]} 50%, ${c[1]} 50%)` : c[0]);
@@ -380,12 +380,12 @@
     const isRaster = st.fmt === "png" || st.fmt === "jpg";
     const go = el("div", { class: "go" }, el("button", { class: "btn btn-tint btn-lg", id: "go", "data-go": "", type: "button", onclick: run }));
     $("#controls").replaceChildren(
-      el("div", {}, [el("div", { class: "cap" }, "Куда будете вставлять?"),
+      el("div", {}, [el("div", { class: "cap" }, "Формат"),
         el("div", { class: "uses" }, USES.map((u) => {
           const off = u.fmt === "jpg" ? !hasBg : !fmts.includes(u.fmt);
           return el("button", { class: "use", "data-fmt": u.fmt, "aria-pressed": u.fmt === st.fmt, disabled: off, type: "button",
             onclick: () => pickFmt(u.fmt) }, [el("i", { style: `--c:${u.color}` }, icon(u.icon)),
-            el("div", {}, [el("b", { text: u.title }), el("small", { text: off ? "для этого логотипа недоступно" : u.sub })]), el("span", { class: "tick" }, icon("check"))]);
+            el("div", {}, [el("b", { text: u.title }), el("small", { text: off ? "недоступно" : u.sub })]), el("span", { class: "tick" }, icon("check"))]);
         }))]),
       el("div", { class: "pair" }, [
       el("div", {}, [el("div", { class: "cap" }, ["Цвет логотипа", el("small", { text: fg(l, st.fg).label })]),
