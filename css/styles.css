@@ -317,3 +317,12 @@ h1, h2, h3, p { margin: 0; }
 .use .tick { width: 18px; height: 18px; transition: opacity .2s; transform: none; }
 .use .tick .ico { width: 11px; height: 11px; }
 .hero h1, .sec-h h2 { font-weight: 720; }
+
+/* Формат: одна компактная строка из пяти кнопок, без значков и галочек. */
+.uses { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.use { justify-content: center; height: 36px; padding: 0 4px; border-radius: 10px; }
+.use i, .use .tick, .use small { display: none; }
+.use > div { display: block; }
+.use b { font-size: 13.5px; font-weight: 650; }
+.use[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); outline: none; color: #fff; }
+.use[disabled] { opacity: .35; }
