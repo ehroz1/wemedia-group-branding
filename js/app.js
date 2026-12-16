@@ -306,8 +306,8 @@
           b.guide ? el("a", { class: "btn", href: file(b.guide.url), target: "_blank" }, [icon("doc"), "Гайдлайн"]) : null,
           el("a", { class: "btn", href: file(b.zip.url), download: "" }, [icon("zip"), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
       el("section", { class: "studio" }, [
-        el("div", { class: "preview card glass", "data-refract": 30 }, [el("div", { class: "stage", id: "stage" }), el("div", { class: "thumbs", id: "thumbs" })]),
-        el("aside", { class: "controls card glass", id: "controls", "data-refract": 30, "aria-label": "Скачать логотип" }),
+        el("div", { class: "preview card glass" }, [el("div", { class: "stage", id: "stage" }), el("div", { class: "thumbs", id: "thumbs" })]),
+        el("aside", { class: "controls card glass", id: "controls", "aria-label": "Скачать логотип" }),
       ]),
       el("section", { class: "sec" }, [
         el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: b.fonts.length > 1 ? "Фирменные шрифты" : "Фирменный шрифт" }),
@@ -329,7 +329,7 @@
   function fontCard(fam) {
     const lic = fam.license === "OFL" ? ["Свободная лицензия", false] : fam.license === "free" ? ["Бесплатный", false] : ["Нужна лицензия", true];
     const n = fam.files.length;
-    return el("article", { class: "fc glass", "data-refract": 30 }, [
+    return el("article", { class: "fc glass" }, [
       el("div", { class: "fc-sample", style: `font-family:"${fontFace(fam)}";font-weight:${fam.mainWeight}`, text: "Аа Бб Вв Gg 123 Съешь же ещё этих мягких французских булок" }),
       el("div", { class: "fc-foot" }, [
         el("div", { class: "grow" }, [el("b", { text: fam.family }), el("small", {}, [`${n} ${plural(n, "начертание", "начертания", "начертаний")}`, el("span", { class: "lic" + (lic[1] ? " is-paid" : ""), text: lic[0] })])]),

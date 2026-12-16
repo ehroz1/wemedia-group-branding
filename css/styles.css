@@ -6,12 +6,12 @@
 @font-face { font-family: "Medeo Sans Display"; font-weight: 600 800; font-display: swap; src: url("../fonts/medeo-sans-display.woff2") format("woff2"); }
 
 :root {
-  --bg: #f5f5f7; --text: #16171c; --muted: #5d6070; --faint: #8a8d9c;
-  --accent: #0a74ff; --accent-2: #5aa8ff; --ok: #1fb86a; --warn: #b86e00;
+  --bg: oklch(1 0 0); --card: oklch(1 0 0); --border: oklch(0.922 0 0); --text: #16171c; --muted: #5d6070; --faint: #8a8d9c;
+  --accent: oklch(0.205 0 0); --accent-2: oklch(0.3 0 0); --ok: #1fb86a; --warn: #b86e00;
   --glass: rgb(255 255 255 / .52); --glass-strong: rgb(255 255 255 / .74); --glass-thin: rgb(255 255 255 / .28);
   --rim: rgb(255 255 255 / .85); --rim-soft: rgb(255 255 255 / .45); --line: rgb(20 24 45 / .08);
   --shadow: 0 1px 1px rgb(20 24 45 / .04), 0 10px 30px -6px rgb(40 50 110 / .16), 0 30px 60px -20px rgb(40 50 110 / .14);
-  --glass-bar: rgb(255 255 255 / .78); --stage: #f5f6fa; --blur: 24px; --sat: 1.8;
+  --glass-bar: rgb(255 255 255 / .78); --stage: oklch(0.97 0 0); --blur: 24px; --sat: 1.8;
   --r-xl: 30px; --r-lg: 22px; --r-md: 16px;
   --display: "Medeo Sans Display", "Medeo Sans", -apple-system, "Segoe UI", Arial, sans-serif;
   --spring: cubic-bezier(.34, 1.45, .64, 1);
@@ -19,12 +19,12 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0a0a0c; --text: #f4f5f9; --muted: #a3a6b6; --faint: #747789;
-  --accent: #0a84ff; --accent-2: #4ea0ff; --ok: #32d27f; --warn: #ffb340;
+  --bg: oklch(0.145 0 0); --card: oklch(0.205 0 0); --border: oklch(1 0 0 / 10%); --text: #f4f5f9; --muted: #a3a6b6; --faint: #747789;
+  --accent: oklch(0.95 0 0); --accent-2: oklch(0.85 0 0); --ok: #32d27f; --warn: #ffb340;
   --glass: rgb(38 40 54 / .46); --glass-strong: rgb(52 55 74 / .66); --glass-thin: rgb(255 255 255 / .07);
   --rim: rgb(255 255 255 / .3); --rim-soft: rgb(255 255 255 / .12); --line: rgb(255 255 255 / .09);
   --shadow: 0 1px 1px rgb(0 0 0 / .3), 0 14px 36px -8px rgb(0 0 0 / .55), 0 30px 70px -24px rgb(0 0 0 / .6);
-  --glass-bar: rgb(30 32 44 / .74); --stage: #1c1e29; --blur: 28px; --sat: 1.6;
+  --glass-bar: rgb(30 32 44 / .74); --stage: oklch(0.269 0 0); --blur: 28px; --sat: 1.6;
   color-scheme: dark;
 }
 
@@ -270,3 +270,37 @@ h1, h2, h3, p { margin: 0; }
   :root[data-theme="dark"] { --glass: rgb(34 36 48 / .96); --glass-strong: rgb(48 51 68); }
   .glass, .btn, .stage-tag { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
+
+
+/* ===== Минимализм: плоские карточки с тонкой рамкой, как в bla-bla-text. Стекло — только у плавающих панелей. ===== */
+.aurora { display: none; }
+.card.glass, .fc.glass, .mc.glass { background: var(--card); -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .05); border: 1px solid var(--border); }
+.card.glass::before, .fc.glass::before, .mc.glass::before, .card.glass::after, .fc.glass::after, .mc.glass::after { display: none; }
+.card { border-radius: 18px; } .fc, .mc { border-radius: 18px; }
+.stage { box-shadow: none; }
+.thumb, .use, .seg { box-shadow: none; border: 1px solid var(--border); background: transparent; }
+.use[aria-pressed="true"], .thumb[aria-pressed="true"] { background: transparent; border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.use .tick { background: var(--text); color: var(--bg); }
+.use i, .use[aria-pressed="true"] i { background: var(--stage); color: var(--text); box-shadow: none; }
+.sw[aria-pressed="true"], .sw:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--text); }
+.seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .1); transform: none; }
+:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: oklch(1 0 0 / 14%); }
+.btn { box-shadow: 0 1px 2px rgb(0 0 0 / .05), inset 0 0 0 1px var(--border); background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.btn:hover { transform: none; background: var(--stage); }
+.btn:active { transform: scale(.97); }
+.btn-tint, .btn-tint:hover { color: var(--bg); background: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / .15); text-shadow: none; }
+.btn-tint:hover { opacity: .9; }
+.btn-tint[data-state="done"] { background: var(--ok); color: #fff; }
+.spin { border-color: color-mix(in srgb, var(--bg) 40%, transparent); border-top-color: var(--bg); }
+.btn:focus-visible, .thumb:focus-visible, .use:focus-visible, .tab:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 25%, transparent); }
+.tab:focus-visible { box-shadow: inset 0 0 0 2px var(--text); }
+.lens { background: var(--card); box-shadow: 0 1px 3px rgb(0 0 0 / .12), inset 0 0 0 1px var(--border); }
+:root[data-theme="dark"] .lens { background: oklch(1 0 0 / 14%); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 12%); }
+.nav, .tabs, .dock { background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: inset 0 0 0 1px var(--border); }
+.nav::before, .tabs::before, .dock::before, .nav::after, .tabs::after, .dock::after { display: none; }
+.stage-tag { box-shadow: none; border: 1px solid var(--border); }
+.lic { color: var(--text); background: var(--stage); }
+.lic.is-paid { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.hero h1, .sec-h h2 { font-weight: 720; }
+.mc:hover { transform: none; }
