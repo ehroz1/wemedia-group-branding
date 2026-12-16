@@ -306,8 +306,8 @@
           b.guide ? el("a", { class: "btn", href: file(b.guide.url), target: "_blank" }, [icon("doc"), "Гайдлайн"]) : null,
           el("a", { class: "btn", href: file(b.zip.url), download: "" }, [icon("zip"), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
       el("section", { class: "studio" }, [
-        el("div", { class: "preview card glass" }, [el("div", { class: "stage", id: "stage" }), el("div", { class: "thumbs", id: "thumbs" })]),
-        el("aside", { class: "controls card glass", id: "controls", "aria-label": "Скачать логотип" }),
+        el("div", { class: "preview card glass", "data-refract": "26" }, [el("div", { class: "stage", id: "stage" }), el("div", { class: "thumbs", id: "thumbs" })]),
+        el("aside", { class: "controls card glass", "data-refract": "26", id: "controls", "aria-label": "Скачать логотип" }),
       ]),
       el("section", { class: "sec" }, [
         el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: b.fonts.length > 1 ? "Фирменные шрифты" : "Фирменный шрифт" }),

@@ -272,35 +272,39 @@ h1, h2, h3, p { margin: 0; }
 }
 
 
-/* ===== Минимализм: плоские карточки с тонкой рамкой, как в bla-bla-text. Стекло — только у плавающих панелей. ===== */
-.aurora { display: none; }
-.card.glass, .fc.glass, .mc.glass { background: var(--card); -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-  box-shadow: 0 1px 2px rgb(0 0 0 / .05); border: 1px solid var(--border); }
-.card.glass::before, .fc.glass::before, .mc.glass::before, .card.glass::after, .fc.glass::after, .mc.glass::after { display: none; }
-.card { border-radius: 18px; } .fc, .mc { border-radius: 18px; }
-.stage { box-shadow: none; }
-.thumb, .use, .seg { box-shadow: none; border: 1px solid var(--border); background: transparent; }
-.use[aria-pressed="true"], .thumb[aria-pressed="true"] { background: transparent; border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
-.use .tick { background: var(--text); color: var(--bg); }
-.use i, .use[aria-pressed="true"] i { background: var(--stage); color: var(--text); box-shadow: none; }
-.sw[aria-pressed="true"], .sw:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--text); }
-.seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .1); transform: none; }
-:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: oklch(1 0 0 / 14%); }
-.btn { box-shadow: 0 1px 2px rgb(0 0 0 / .05), inset 0 0 0 1px var(--border); background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.btn:hover { transform: none; background: var(--stage); }
-.btn:active { transform: scale(.97); }
-.btn-tint, .btn-tint:hover { color: var(--bg); background: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / .15); text-shadow: none; }
-.btn-tint:hover { opacity: .9; }
-.btn-tint[data-state="done"] { background: var(--ok); color: #fff; }
+/* ===== Жидкое стекло на нейтральной палитре: без цветных пятен, только серые и белые тона. ===== */
+/* Фон: мягкие серые «облака» — за ними стекло красиво преломляет и размывает. */
+.aurora i { opacity: 1; }
+.aurora i:nth-child(1) { background: #ffffff; }
+.aurora i:nth-child(2) { background: #cfd2da; }
+.aurora i:nth-child(3) { background: #e4e6eb; }
+.aurora i:nth-child(4) { display: block; right: 8vmax; bottom: -30vmax; background: #b9bdc8; opacity: .55; animation-duration: 90s; animation-delay: -30s; }
+:root[data-theme="dark"] .aurora i { opacity: 1; }
+:root[data-theme="dark"] .aurora i:nth-child(1) { background: #2b2e38; }
+:root[data-theme="dark"] .aurora i:nth-child(2) { background: #3a3e4c; }
+:root[data-theme="dark"] .aurora i:nth-child(3) { background: #1b1d24; }
+:root[data-theme="dark"] .aurora i:nth-child(4) { background: #474c5e; opacity: .5; }
+/* Тонкая зернистость поверх фона, чтобы стекло было «живым». */
+.aurora::after { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: soft-light;
+  background-image: radial-gradient(rgb(0 0 0 / .08) 1px, transparent 1.2px); background-size: 4px 4px; }
+:root[data-theme="dark"] .aurora::after { background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.2px); }
+
+/* Монохромные акценты: чёрная «капля» вместо синей, как в iOS-приложениях без цвета. */
+.btn-tint, .btn-tint:hover { color: var(--bg); text-shadow: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 82%, #fff), var(--text));
+  box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 10px 24px -8px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -1px 0 rgb(0 0 0 / .2); }
+:root[data-theme="dark"] .btn-tint, :root[data-theme="dark"] .btn-tint:hover { background: linear-gradient(180deg, #fff, #d4d6de); color: #111; }
+.btn-tint[data-state="done"] { background: linear-gradient(180deg, #5be19a, var(--ok)); color: #fff; }
 .spin { border-color: color-mix(in srgb, var(--bg) 40%, transparent); border-top-color: var(--bg); }
-.btn:focus-visible, .thumb:focus-visible, .use:focus-visible, .tab:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 25%, transparent); }
+.use .tick { background: var(--text); color: var(--bg); }
+.use[aria-pressed="true"], .thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text), 0 10px 22px -10px rgb(0 0 0 / .4); }
+.sw[aria-pressed="true"], .sw:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--text); }
+.btn:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
 .tab:focus-visible { box-shadow: inset 0 0 0 2px var(--text); }
-.lens { background: var(--card); box-shadow: 0 1px 3px rgb(0 0 0 / .12), inset 0 0 0 1px var(--border); }
-:root[data-theme="dark"] .lens { background: oklch(1 0 0 / 14%); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 12%); }
-.nav, .tabs, .dock { background: color-mix(in srgb, var(--bg) 80%, transparent); box-shadow: inset 0 0 0 1px var(--border); }
-.nav::before, .tabs::before, .dock::before, .nav::after, .tabs::after, .dock::after { display: none; }
-.stage-tag { box-shadow: none; border: 1px solid var(--border); }
-.lic { color: var(--text); background: var(--stage); }
-.lic.is-paid { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.card, .fc, .mc { border-radius: 28px; }
+
+/* Лёгкий «объём» при наведении на карточки и кнопки выбора. */
+.thumb:hover, .use:hover { transform: translateY(-2px) scale(1.015); }
+.thumb:active, .use:active { transform: scale(.97); transition-duration: .12s; }
+.stage-tag { box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--line); }
 .hero h1, .sec-h h2 { font-weight: 720; }
-.mc:hover { transform: none; }
