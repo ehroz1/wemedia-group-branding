@@ -4,8 +4,8 @@
   Английский — только в коде, коммитах и PR.
 - Чистые HTML/CSS/JS без сборки. Дизайн повторяет picta.cc (репозиторий
   ehroz1/toptop-photo), но шрифты свои: Medeo Sans (текст интерфейса,
-  исходник в source/site-fonts/, OFL) и Medeo Sans Display (заголовки; был Non Bureau Extended),
-  см. tools/webfonts.py; интерфейс — вариант B из prototypes/; токены в `:root`,
+  исходник в source/site-fonts/, OFL) и (Medeo Sans Display больше не используется), см. tools/webfonts.py;
+  дизайн интерфейса один в один как bla-bla-text (ehroz1/bla-bla-text: shadcn neutral); токены в `:root`,
   тёмная тема через `data-theme` и `prefers-color-scheme`.
 - `assets/`, `downloads/`, `js/data.js` генерирует `tools/build.py` из
   `source/` — руками не править, после изменения исходников пересобрать.

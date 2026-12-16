@@ -138,116 +138,67 @@
     tt = setTimeout(() => t.classList.remove("is-on"), 2600);
   }
 
-  // ---------- Иконки (в стиле SF Symbols: тонкая линия, скруглённые концы) ----------
+  // ---------- Иконки (набор Lucide, как в bla-bla-text) ----------
   const ICONS = {
-    dl: '<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/>',
-    image: '<rect x="3" y="4.5" width="18" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.7"/><path d="m21 16-4.6-4.6L7 19.5"/>',
-    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.1 3.2 14.9 0 18M12 3c-3.2 3.1-3.2 14.9 0 18"/>',
-    print: '<path d="M7 9V4h10v5M7 17H5.5A2.5 2.5 0 0 1 3 14.5v-3A2.5 2.5 0 0 1 5.5 9h13a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H17"/><rect x="7" y="14" width="10" height="6.5" rx="1.5"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m3.5 8 8.5 6 8.5-6"/>',
-    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
-    moon: '<path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.7 6.7 0 0 0 10.2 10.2Z"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
-    copy: '<rect x="9" y="9" width="11.5" height="11.5" rx="3.5"/><path d="M5.5 15.5V7A3.5 3.5 0 0 1 9 3.5h8"/>',
-    zip: '<rect x="3" y="4" width="18" height="5.5" rx="2"/><path d="M5 9.5V17a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V9.5M10 13.5h4"/>',
-    check: '<path d="m5 12.5 4.6 4.6L19 7.5"/>',
-    doc: '<path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8l-5-5Z"/><path d="M13.5 3v5H19M9 13h6M9 16.5h4"/>',
+    dl: '<path d="M12 15V3M7 10l5 5 5-5M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>',
+    print: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41m11.32-11.32 1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/>',
+    monitor: '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    zip: '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+    type: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+    film: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/>',
   };
   const ic = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
   const icon = (n) => el("span", { class: "ico", html: ic(n) });
   const paintIcons = (root = document) => $$("[data-i]", root).forEach((n) => { if (!n.firstChild) n.innerHTML = ic(n.dataset.i); });
 
-  // ---------- Пружина: упругая анимация, как в iOS ----------
-  // Кривая перелёта (≈8 %) для CSS: если браузер не знает linear(), остаётся cubic-bezier из таблицы стилей.
-  (function () {
-    if (!(window.CSS && CSS.supports && CSS.supports("transition-timing-function", "linear(0, 1)"))) return;
-    const pts = [];
-    for (let i = 0; i <= 36; i++) { const t = i / 36; pts.push((1 - Math.exp(-7 * t) * Math.cos(9.4 * t)).toFixed(3)); }
-    pts[pts.length - 1] = "1";
-    document.documentElement.style.setProperty("--spring", `linear(${pts.join(",")})`);
-  })();
-  const SPRING = getComputedStyle(document.documentElement).getPropertyValue("--spring").trim() || "cubic-bezier(.34,1.45,.64,1)";
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---------- Преломление: стекло гнёт то, что за ним (Chrome, Edge, Opera) ----------
-  // Карту смещения строим по размеру каждой поверхности; в Safari и Firefox остаётся
-  // размытие и насыщенность, выглядит чуть проще, но так же чисто.
-  const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some((b) => /Chromium/.test(b.brand)));
-  const refractable = chromium && CSS.supports("backdrop-filter", "blur(1px)");
-  let fid = 0;
-  const ro = refractable ? new ResizeObserver((es) => es.forEach((e) => refract(e.target))) : null;
-  function refract(host) {
-    const w = Math.round(host.offsetWidth), h = Math.round(host.offsetHeight);
-    if (!w || !h) return;
-    const r = Math.min(+host.dataset.refract || 24, h / 2), bezel = Math.min(18, h / 3);
-    const map = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>` +
-      `<linearGradient id="a" x1="100%" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>` +
-      `<linearGradient id="b" x1="0" y1="0" x2="0" y2="100%"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#00f"/></linearGradient>` +
-      `<filter id="f"><feGaussianBlur stdDeviation="${bezel * .55}"/></filter></defs>` +
-      `<rect width="${w}" height="${h}" fill="#808080"/>` +
-      `<rect width="${w}" height="${h}" rx="${r}" fill="url(#a)"/>` +
-      `<rect width="${w}" height="${h}" rx="${r}" fill="url(#b)" style="mix-blend-mode:screen"/>` +
-      `<rect x="${bezel}" y="${bezel}" width="${w - 2 * bezel}" height="${h - 2 * bezel}" rx="${Math.max(0, r - bezel / 2)}" fill="#808080" filter="url(#f)"/></svg>`;
-    const id = host.dataset.fid || (host.dataset.fid = "lg" + ++fid);
-    let f = document.getElementById(id);
-    if (!f) {
-      $("#filters").insertAdjacentHTML("beforeend", `<svg width="0" height="0"><filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
-        `<feImage result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="26" xChannelSelector="R" yChannelSelector="B"/></filter></svg>`);
-      f = document.getElementById(id);
-    }
-    const im = f.querySelector("feImage");
-    im.setAttribute("href", "data:image/svg+xml;charset=utf-8," + encodeURIComponent(map));
-    im.setAttribute("width", w); im.setAttribute("height", h);
-    host.style.backdropFilter = `blur(var(--blur)) saturate(var(--sat)) url(#${id})`;
-  }
-  function enhance(root = document) {
-    paintIcons(root);
-    if (!ro) return;
-    $$("[data-refract]", root).forEach((h) => { if (!h.dataset.ro) { h.dataset.ro = "1"; ro.observe(h); } });
-  }
-  // Блик за курсором.
-  document.addEventListener("pointermove", (e) => {
-    const g = e.target.closest && e.target.closest(".glass");
-    if (!g) return;
-    const r = g.getBoundingClientRect();
-    g.style.setProperty("--mx", e.clientX - r.left + "px");
-    g.style.setProperty("--my", e.clientY - r.top + "px");
-  }, { passive: true });
-
-  // ---------- Тема ----------
+  // ---------- Тема: как в системе → светлая → тёмная ----------
   function themeButton() {
     const sys = matchMedia("(prefers-color-scheme: dark)");
-    const btn = el("button", { class: "btn btn-icon", title: "Светлая / тёмная тема", "aria-label": "Сменить тему" });
-    const apply = (t) => {
-      document.documentElement.dataset.theme = t;
-      const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#08090d" : "#f2f3f8";
-      btn.innerHTML = `<span class="ico">${ic(t === "dark" ? "sun" : "moon")}</span>`;
+    const btn = el("button", { class: "btn btn-ghost btn-icon btn-sm", "aria-label": "Сменить тему", style: "width:32px;padding:0" });
+    const saved = () => { let s = null; try { s = localStorage.getItem("brandkit-theme"); } catch (e) {} return s === "light" || s === "dark" ? s : "system"; };
+    const apply = () => {
+      const m = saved(), dark = m === "dark" || (m === "system" && sys.matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      const meta = $('meta[name="theme-color"]'); if (meta) meta.content = dark ? "#0a0a0a" : "#ffffff";
+      btn.innerHTML = `<span class="ico">${ic(m === "system" ? "monitor" : m === "dark" ? "moon" : "sun")}</span>`;
+      btn.title = "Тема: " + (m === "system" ? "как в системе" : m === "dark" ? "тёмная" : "светлая");
       document.dispatchEvent(new Event("themechange"));
     };
-    const saved = () => { let s = null; try { s = localStorage.getItem("brandkit-theme"); } catch (e) {} return s === "light" || s === "dark" ? s : null; };
-    apply(saved() || (sys.matches ? "dark" : "light"));
-    sys.addEventListener("change", () => { if (!saved()) apply(sys.matches ? "dark" : "light"); });
-    btn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; try { localStorage.setItem("brandkit-theme", t); } catch (e) {} apply(t); });
+    sys.addEventListener("change", () => { if (saved() === "system") apply(); });
+    btn.addEventListener("click", () => {
+      const next = saved() === "system" ? "light" : saved() === "light" ? "dark" : "system";
+      try { next === "system" ? localStorage.removeItem("brandkit-theme") : localStorage.setItem("brandkit-theme", next); } catch (e) {}
+      apply();
+    });
+    apply();
     return btn;
   }
 
   // ---------- Данные интерфейса ----------
-  // Форматы простыми словами: куда будете вставлять логотип.
   const USES = [
-    { fmt: "png", icon: "image", color: "#0a84ff", title: "Презентация и соцсети", sub: "PNG · картинка" },
-    { fmt: "svg", icon: "globe", color: "#30b565", title: "Сайт и дизайн", sub: "SVG · не теряет чёткость" },
-    { fmt: "pdf", icon: "print", color: "#ff8a1f", title: "Печать", sub: "PDF · вектор" },
-    { fmt: "jpg", icon: "mail", color: "#ff4f7b", title: "Почта и Word", sub: "JPG · всегда с фоном" },
-    { fmt: "eps", icon: "layers", color: "#8a5cf6", title: "Типография", sub: "EPS · вектор" },
+    { fmt: "png", icon: "image", title: "Презентация и соцсети", sub: "PNG · картинка" },
+    { fmt: "svg", icon: "globe", title: "Сайт и дизайн", sub: "SVG · не теряет чёткость" },
+    { fmt: "pdf", icon: "print", title: "Печать", sub: "PDF · вектор" },
+    { fmt: "jpg", icon: "mail", title: "Почта и Word", sub: "JPG · всегда с фоном" },
+    { fmt: "eps", icon: "layers", title: "Типография", sub: "EPS · вектор" },
   ];
-  const SIZES = [[1000, "Малый"], [2000, "Средний"], [4000, "Большой"]];
+  const SIZES = [[1000, "Малый · 1000"], [2000, "Средний · 2000"], [4000, "Большой · 4000"]];
   const grad = (c) => (c.length > 1 ? `linear-gradient(135deg, ${c[0]} 50%, ${c[1]} 50%)` : c[0]);
   const st = { brand: null, logo: null, fg: null, bg: "none", px: 4000, fmt: "png" };
   const goState = { s: "idle" };
 
   function paintStage(stage, logo, fgKey, bgKey) {
     stage.innerHTML = svg(logo, fgKey);
-    stage.style.background = bg(logo, bgKey).color || stageColor(logo, fgKey, "none");
+    stage.style.background = bg(logo, bgKey).color || stageColor(logo, fgKey, "none") || "";
   }
   const describe = (l) => {
     const f = fg(l, st.fg).label, b = bg(l, st.bg);
@@ -259,62 +210,46 @@
     return r && (!raster || st.px === 4000) ? size(r.size) : "";
   };
 
-  // ---------- Вкладки-платформы ----------
+  // ---------- Платформы ----------
   function tabs() {
-    $("#tabs").replaceChildren($("#lens"), ...D.brands.map((b) => {
+    $("#tabs").replaceChildren(...D.brands.map((b) => {
       const l = b.logos.find((x) => /без подписи/.test(x.name)) || b.logos[0];
-      const h = Math.min(30, 38 / Math.sqrt(l.w / l.h));
+      const h = Math.min(28, 36 / Math.sqrt(l.w / l.h));
       return el("button", { class: "tab", style: `--h:${h.toFixed(1)}px`, role: "tab", "data-slug": b.slug, title: b.name, "aria-label": b.name,
         "aria-selected": b === st.brand, onclick: () => showBrand(b), html: svg(l, defaultFg(l)) });
     }));
   }
-  // Линза плывёт к выбранной вкладке и чуть растягивается в пути.
-  let lensAt = null;
-  function moveLens(animate) {
-    const t = $('.tab[aria-selected="true"]'), lens = $("#lens");
-    if (!t) return;
-    const to = { x: t.offsetLeft, w: t.offsetWidth };
-    lens.style.width = to.w + "px";
-    if (animate && lensAt && !calm) {
-      const stretch = Math.min(1.18, 1 + Math.abs(to.x - lensAt.x) / 900);
-      lens.animate([
-        { transform: `translateX(${lensAt.x}px) scale(1, 1)`, width: lensAt.w + "px" },
-        { transform: `translateX(${(lensAt.x + to.x) / 2}px) scale(${stretch}, .94)`, width: (lensAt.w + to.w) / 2 + "px", offset: .35 },
-        { transform: `translateX(${to.x}px) scale(1, 1)`, width: to.w + "px" },
-      ], { duration: 650, easing: SPRING });
-    }
-    lens.style.transform = `translateX(${to.x}px)`;
-    lensAt = to;
-    const box = $("#tabs");
-    box.scrollTo({ left: to.x - (box.clientWidth - to.w) / 2, behavior: animate && !calm ? "smooth" : "auto" });
-  }
 
-  // ---------- Блоки страницы ----------
-  function logoThumb(l) {
+  const Card = (cls, head, body) => el("section", { class: "card " + (cls || "") }, [head ? el("div", { class: "card-h" }, head) : null, body ? el("div", { class: "card-c" }, body) : null]);
+  const Step = (n, title, desc) => el("div", { class: "step-h" }, [el("span", { class: "step-n", text: n }), el("div", {}, [el("div", { class: "card-t", text: title }), desc ? el("div", { class: "card-d", text: desc }) : null])]);
+
+  function logoOpt(l) {
     const stage = el("div", { class: "stage" });
     paintStage(stage, l, l === st.logo ? st.fg : defaultFg(l), l === st.logo ? st.bg : "none");
-    return el("button", { class: "thumb", "data-logo": l.id, "aria-pressed": l === st.logo, onclick: () => select(l) }, [stage, el("span", { text: l.name, title: l.name })]);
+    return el("button", { class: "opt logo", "data-logo": l.id, "aria-pressed": l === st.logo, type: "button", onclick: () => select(l) }, [stage, el("span", { text: l.name, title: l.name })]);
   }
 
   function buildBrand() {
     const b = st.brand, nl = b.logos.length;
     const fonts = b.fonts.map((f) => f.family).join(", ");
-    $("#main").replaceChildren(
-      el("section", { class: "hero" }, [
-        el("div", {}, [el("h1", { text: b.name }), el("p", { class: "muted", text: `${nl} ${plural(nl, "логотип", "логотипа", "логотипов")} · шрифт ${fonts}` })]),
-        el("div", { class: "acts" }, [
-          b.guide ? el("a", { class: "btn", href: file(b.guide.url), target: "_blank" }, [icon("doc"), "Гайдлайн"]) : null,
-          el("a", { class: "btn", href: file(b.zip.url), download: "" }, [icon("zip"), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
-      el("section", { class: "studio" }, [
-        el("div", { class: "preview card glass" }, [el("div", { class: "stage", id: "stage" }), el("div", { class: "thumbs", id: "thumbs" })]),
-        el("aside", { class: "controls card glass", id: "controls", "aria-label": "Скачать логотип" }),
+    const sections = [
+      el("div", { class: "grid", id: "logos" }, [
+        el("div", { class: "col" }, [
+          Card("", Step("1", "Логотип " + b.name, `${nl} ${plural(nl, "вариант", "варианта", "вариантов")} · шрифт ${fonts}`), [el("div", { class: "stage", id: "stage" }), el("div", { class: "thumbs", id: "thumbs" })]),
+          Card("", Step("2", "Настройте файл", "Куда вставите логотип, какого цвета и на каком фоне"), el("div", { class: "stack", id: "controls" })),
+        ]),
+        el("aside", { class: "aside", "aria-label": "Скачать" }, Card("", el("div", {}, [el("div", { class: "card-t", text: "Скачать" }), el("div", { class: "card-d", id: "asideName" })]),
+          el("div", { class: "stack", style: "gap:16px", id: "aside" }))),
       ]),
-      el("section", { class: "sec" }, [
-        el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: b.fonts.length > 1 ? "Фирменные шрифты" : "Фирменный шрифт" }),
-          el("p", { class: "muted", text: "Скачайте и установите на компьютер — тексты будут в стиле бренда." })])]),
-        el("div", { class: "fonts" }, b.fonts.map(fontCard))]),
-      ...materials(b));
-    enhance($("#main"));
+      Card("", el("div", {}, [el("div", { class: "card-t", text: b.fonts.length > 1 ? "Фирменные шрифты" : "Фирменный шрифт" }),
+        el("div", { class: "card-d", text: "Скачайте и установите на компьютер — тексты будут в стиле бренда." })]),
+        el("div", { class: "list" }, b.fonts.map(fontCard))),
+    ];
+    sections[1].id = "fonts";
+    const mats = materials(b);
+    if (mats.length) { mats[0].id = "materials"; }
+    $("#view").replaceChildren(...sections, ...mats);
+    paintIcons($("#view"));
   }
 
   const faces = new Map();
@@ -327,36 +262,34 @@
     return faces.get(fam.main);
   }
   function fontCard(fam) {
-    const lic = fam.license === "OFL" ? ["Свободная лицензия", false] : fam.license === "free" ? ["Бесплатный", false] : ["Нужна лицензия", true];
+    const lic = fam.license === "OFL" ? ["Свободная лицензия", "ok"] : fam.license === "free" ? ["Бесплатный", "ok"] : ["Нужна лицензия", "warn"];
     const n = fam.files.length;
-    return el("article", { class: "fc glass" }, [
+    return el("div", { class: "fc" }, [
       el("div", { class: "fc-sample", style: `font-family:"${fontFace(fam)}";font-weight:${fam.mainWeight}`, text: "Аа Бб Вв Gg 123 Съешь же ещё этих мягких французских булок" }),
       el("div", { class: "fc-foot" }, [
-        el("div", { class: "grow" }, [el("b", { text: fam.family }), el("small", {}, [`${n} ${plural(n, "начертание", "начертания", "начертаний")}`, el("span", { class: "lic" + (lic[1] ? " is-paid" : ""), text: lic[0] })])]),
-        el("a", { class: "btn", href: file(fam.zip.url), download: "" }, [icon("dl"), "Скачать", el("span", { class: "meta", text: size(fam.zip.size) })])])]);
+        el("div", { class: "grow" }, [el("b", { text: fam.family }), el("small", {}, [`${n} ${plural(n, "начертание", "начертания", "начертаний")}`, el("span", { class: "badge " + lic[1], text: lic[0] })])]),
+        el("a", { class: "btn btn-outline btn-sm", href: file(fam.zip.url), download: "" }, [icon("dl"), "Скачать", el("span", { class: "meta", text: size(fam.zip.size) })])])]);
   }
 
   function materials(b) {
     const out = [];
-    if (b.video) out.push(el("section", { class: "sec" }, [
-      el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Шаблоны для видео" }), el("p", { class: "muted", text: "Прозрачная картинка размером с кадр — положите её сверху в программе для монтажа." })]),
-        el("a", { class: "btn", href: file(b.video.zip.url), download: "" }, [icon("zip"), "Все шаблоны", el("span", { class: "meta", text: size(b.video.zip.size) })])]),
-      el("div", { class: "mats" }, b.video.items.map((v) => el("article", { class: "mc glass", "data-item": v.id }, [
+    if (b.video) out.push(Card("", el("div", { class: "sec-h" }, [el("div", {}, [el("div", { class: "card-t", text: "Шаблоны для видео" }), el("div", { class: "card-d", text: "Прозрачная картинка размером с кадр — положите её сверху в программе для монтажа." })]),
+      el("a", { class: "btn btn-outline btn-sm", href: file(b.video.zip.url), download: "" }, [icon("zip"), "Все шаблоны", el("span", { class: "meta", text: size(b.video.zip.size) })])]),
+      el("div", { class: "list" }, b.video.items.map((v) => el("article", { class: "mc", "data-item": v.id }, [
         el("div", { class: "mc-img", style: v.logoOnly ? "background:#121317" : "" }, el("img", { src: v.preview, alt: v.name, loading: "lazy" })),
         el("div", { class: "mc-name" }, [v.name, el("small", { text: v.size })]),
-        el("div", { class: "chips" }, v.files.map((f) => el("a", { class: "btn btn-sm", href: file(f.url), download: "",
-          title: f.key === "guide" ? "Схема зон — для проверки, в видео не вставлять" : "Скачать · " + size(f.size), text: f.key === "guide" ? "Схема" : f.label })))])))]));
-    if (b.extras) out.push(el("section", { class: "sec" }, [
-      el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: b.extras.title }), el("p", { class: "muted", text: b.extras.lead })]),
-        el("a", { class: "btn", href: file(b.extras.zip.url), download: "" }, [icon("zip"), "Всё архивом", el("span", { class: "meta", text: size(b.extras.zip.size) })])]),
-      el("div", { class: "mats" }, b.extras.items.map((x) => el("article", { class: "mc glass" }, [
+        el("div", { class: "chips" }, v.files.map((f) => el("a", { class: "btn btn-outline btn-sm", href: file(f.url), download: "",
+          title: f.key === "guide" ? "Схема зон — для проверки, в видео не вставлять" : "Скачать · " + size(f.size), text: f.key === "guide" ? "Схема" : f.label })))])))));
+    if (b.extras) out.push(Card("", el("div", { class: "sec-h" }, [el("div", {}, [el("div", { class: "card-t", text: b.extras.title }), el("div", { class: "card-d", text: b.extras.lead })]),
+      el("a", { class: "btn btn-outline btn-sm", href: file(b.extras.zip.url), download: "" }, [icon("zip"), "Всё архивом", el("span", { class: "meta", text: size(b.extras.zip.size) })])]),
+      el("div", { class: "list" }, b.extras.items.map((x) => el("article", { class: "mc" }, [
         el("div", { class: "mc-img", style: `background:${x.bg}` }, el("img", { src: x.preview, alt: x.name, loading: "lazy" })),
         el("div", { class: "mc-name" }, [x.name, el("small", { text: x.note })]),
-        el("div", { class: "chips" }, x.files.map((f) => el("a", { class: "btn btn-sm", href: file(f.url), download: "", title: size(f.size), text: f.label })))])))]));
+        el("div", { class: "chips" }, x.files.map((f) => el("a", { class: "btn btn-outline btn-sm", href: file(f.url), download: "", title: size(f.size), text: f.label })))])))));
     return out;
   }
 
-  // ---------- Панель «Скачать» ----------
+  // ---------- Кнопка «Скачать» ----------
   function goLabel() {
     if (goState.s === "busy") return [el("span", { class: "spin" }), "Готовим файл…"];
     if (goState.s === "done") return [icon("check"), "Готово"];
@@ -385,34 +318,40 @@
     const hasBg = l.bg.some((x) => x.color);
     if (!fmts.includes(st.fmt)) st.fmt = "png";
     const isRaster = st.fmt === "png" || st.fmt === "jpg";
-    const go = el("div", { class: "go" }, el("button", { class: "btn btn-tint btn-lg", id: "go", "data-go": "", type: "button", onclick: run }));
+    const chip = (key, label, dot, on, onclick, none) => el("button", { class: "chip", "data-key": key, title: label, "aria-pressed": on, type: "button", onclick },
+      [el("i", { class: none ? "none" : "", style: dot ? `--c:${dot}` : "" }), label]);
     $("#controls").replaceChildren(
-      el("div", {}, [el("div", { class: "cap" }, "Куда будете вставлять?"),
-        el("div", { class: "uses" }, USES.map((u) => {
+      el("div", { class: "field" }, [el("div", { class: "cap" }, "Куда будете вставлять?"),
+        el("div", { class: "opts" }, USES.map((u) => {
           const off = u.fmt === "jpg" ? !hasBg : !fmts.includes(u.fmt);
-          return el("button", { class: "use", "data-fmt": u.fmt, "aria-pressed": u.fmt === st.fmt, disabled: off, type: "button",
-            onclick: () => pickFmt(u.fmt) }, [el("i", { style: `--c:${u.color}` }, icon(u.icon)),
-            el("div", {}, [el("b", { text: u.title }), el("small", { text: off ? "для этого логотипа недоступно" : u.sub })]), el("span", { class: "tick" }, icon("check"))]);
+          return el("button", { class: "opt use", "data-fmt": u.fmt, "aria-pressed": u.fmt === st.fmt, disabled: off, type: "button", onclick: () => pickFmt(u.fmt) },
+            [icon(u.icon), el("div", {}, [el("b", { text: u.title }), el("small", { text: off ? "для этого логотипа недоступно" : u.sub })]), el("span", { class: "tick" }, icon("check"))]);
         }))]),
-      el("div", { class: "pair" }, [
-      el("div", {}, [el("div", { class: "cap" }, ["Цвет логотипа", el("small", { text: fg(l, st.fg).label })]),
-          el("div", { class: "swatches", id: "fgChips" }, l.fg.map((p) => el("button", { class: "sw", "data-key": p.key, title: p.label, "aria-label": p.label, "aria-pressed": p.key === st.fg, type: "button",
-            style: `--c:${grad(p.colors)}`, onclick: () => { st.fg = p.key; update(); } })))]),
-        l.bg.length > 1 ? el("div", {}, [el("div", { class: "cap" }, ["Фон", el("small", { text: bg(l, st.bg).label })]),
-          el("div", { class: "swatches", id: "bgChips" }, l.bg.map((x) => el("button", { class: "sw" + (x.color ? "" : " none"), "data-key": x.key, title: x.label, "aria-label": x.label, "aria-pressed": x.key === st.bg, type: "button",
-            style: x.color ? `--c:${x.color}` : "", onclick: () => { st.bg = x.key; if (!x.color && st.fmt === "jpg") st.fmt = "png"; update(); } })))]) : null]),
-      isRaster ? el("div", {}, [el("div", { class: "cap" }, ["Размер", el("small", { text: "по длинной стороне" })]),
-        el("div", { class: "seg" }, SIZES.map(([px, name]) => el("button", { "aria-pressed": px === st.px, type: "button", onclick: () => { st.px = px; update(); } }, [name, el("small", { text: px + " px" })])))]) : null,
-      go,
+      el("div", { class: "field" }, [el("div", { class: "cap" }, ["Цвет логотипа", el("small", { text: fg(l, st.fg).label })]),
+        el("div", { class: "chips", id: "fgChips" }, l.fg.map((p) => chip(p.key, p.label, grad(p.colors), p.key === st.fg, () => { st.fg = p.key; update(); })))]),
+      l.bg.length > 1 ? el("div", { class: "field" }, [el("div", { class: "cap" }, ["Фон", el("small", { text: bg(l, st.bg).label })]),
+        el("div", { class: "chips", id: "bgChips" }, l.bg.map((x) => chip(x.key, x.label, x.color, x.key === st.bg, () => { st.bg = x.key; if (!x.color && st.fmt === "jpg") st.fmt = "png"; update(); }, !x.color)))]) : null,
+      isRaster ? el("div", { class: "field" }, [el("div", { class: "cap" }, ["Размер", el("small", { text: "px по длинной стороне" })]),
+        el("div", { class: "tabs sm", role: "group" }, SIZES.map(([px, name]) => el("button", { class: "tab", role: "tab", "aria-selected": px === st.px, type: "button", onclick: () => { st.px = px; update(); } }, name)))]) : null);
+
+    const row = (k, v) => el("div", {}, [el("span", { text: k }), el("span", { text: v })]);
+    const use = USES.find((u) => u.fmt === st.fmt);
+    $("#asideName").textContent = l.name;
+    $("#aside").replaceChildren(
+      el("div", { class: "sum" }, [row("Для чего", use.title), row("Формат", st.fmt.toUpperCase()), row("Цвет", fg(l, st.fg).label), row("Фон", bg(l, st.bg).label)]),
+      el("button", { class: "btn btn-lg btn-block", id: "go", "data-go": "", type: "button", onclick: run }),
       el("div", { class: "row2" }, [
-        el("button", { class: "btn", type: "button", onclick: copyImage }, [icon("copy"), "Скопировать"]),
-        el("a", { class: "btn", href: file(l.zip.url), download: "", title: "Все цвета и форматы одним архивом" }, [icon("zip"), "Всё архивом", el("span", { class: "meta", text: size(l.zip.size) })])]));
-    enhance($("#controls"));
+        el("button", { class: "btn btn-outline btn-sm", type: "button", onclick: copyImage }, [icon("copy"), "Скопировать"]),
+        el("a", { class: "btn btn-outline btn-sm", href: file(l.zip.url), download: "", title: "Все цвета и форматы одним архивом" }, [icon("zip"), "Всё архивом", el("span", { class: "meta", text: size(l.zip.size) })])]),
+      el("div", { class: "sep" }),
+      el("div", { class: "row2" }, [
+        st.brand.guide ? el("a", { class: "btn btn-outline btn-sm", href: file(st.brand.guide.url), target: "_blank" }, [icon("doc"), "Гайдлайн"]) : null,
+        el("a", { class: "btn btn-outline btn-sm", href: file(st.brand.zip.url), download: "", title: `Всё для ${st.brand.name}` }, [icon("zip"), "Вся платформа", el("span", { class: "meta", text: size(st.brand.zip.size) })])]));
+    paintIcons($("#controls")); 
   }
-  // JPG бывает только с фоном: если фон не выбран, берём первый.
+  // JPG бывает только с фоном: если фон не выбран, берём тот, на котором логотип виден.
   function pickFmt(f) {
     if (f === "jpg" && st.bg === "none") {
-      // Фон подбираем так, чтобы логотип был виден: светлому логотипу — тёмный, остальным — белый.
       const light = fg(st.logo, st.fg).colors.every((c) => lum(c) > 0.6);
       const cols = st.logo.bg.filter((x) => x.color);
       const b = (light ? cols.find((x) => x.key === st.logo.darkBg) || cols.find((x) => lum(x.color) < 0.3) : cols.find((x) => lum(x.color) > 0.9)) || cols[0];
@@ -437,33 +376,30 @@
   }
 
   // ---------- Обновление экрана ----------
-  function update(popStage) {
+  function update() {
     const stage = $("#stage");
     paintStage(stage, st.logo, st.fg, st.bg);
-    $$(".stage-tag", stage).forEach((n) => n.remove());
     stage.append(el("span", { class: "stage-tag", text: describe(st.logo) }));
-    if (popStage && !calm) { stage.classList.remove("pop"); void stage.offsetWidth; stage.classList.add("pop"); }
     const th = $("#thumbs");
-    th.replaceChildren(...st.brand.logos.map(logoThumb));
+    th.replaceChildren(...st.brand.logos.map(logoOpt));
     th.hidden = st.brand.logos.length < 2;
     controls();
     paintGo();
   }
   function select(l) {
     if (l !== st.logo) Object.assign(st, { logo: l, fg: defaultFg(l), bg: "none" });
-    update(true);
+    update();
   }
   function showBrand(b, first) {
     st.brand = b;
     Object.assign(st, { logo: b.logos[0], fg: defaultFg(b.logos[0]), bg: "none" });
     try { localStorage.setItem("brandkit-brand", b.slug); } catch (e) {}
     history.replaceState(null, "", "#" + b.slug);
-    $$(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.slug === b.slug));
-    if (!$(".tab")) tabs();
-    moveLens(!first);
+    $$(".tab[data-slug]").forEach((t) => t.setAttribute("aria-selected", t.dataset.slug === b.slug));
+    if (!$(".tab[data-slug]")) tabs();
+    const on = $('.tab[aria-selected="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
     buildBrand();
-    update(!first);
-    if (!first) scrollTo({ top: Math.min(scrollY, 0), behavior: "auto" });
+    update();
   }
 
   addEventListener("keydown", (e) => {
@@ -472,18 +408,18 @@
       if (D.brands[i]) showBrand(D.brands[i]);
     }
   });
-  addEventListener("resize", () => { lensAt = null; moveLens(false); });
   document.addEventListener("themechange", () => {
     if (!st.brand) return;
-    st.fg = defaultFg(st.logo); tabs(); moveLens(false); update();
+    st.fg = defaultFg(st.logo); tabs(); update();
   });
+  $$("[data-go-to]").forEach((b) => b.addEventListener("click", () => { const t = document.getElementById(b.dataset.goTo); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
 
   // ---------- Старт ----------
   $("#theme").replaceWith(themeButton());
   $("#all").href = file(D.zip.url);
-  $("#go2").dataset.go = ""; $("#go2").addEventListener("click", run);
   $("#allSize").textContent = size(D.zip.size);
-  enhance(document);
+  $("#go2").dataset.go = ""; $("#go2").addEventListener("click", run);
+  paintIcons(document);
   tabs();
   // Старые ссылки: #платформа и #logo-<id> (открывает нужный логотип).
   let start = decodeURIComponent(location.hash.slice(1)), startLogo = null;
@@ -494,5 +430,4 @@
   try { start = start || localStorage.getItem("brandkit-brand"); } catch (e) {}
   showBrand(D.brands.find((x) => x.slug === start) || D.brands[0], true);
   if (startLogo) select(startLogo);
-  (document.fonts && document.fonts.ready || Promise.resolve()).then(() => { lensAt = null; moveLens(false); });
 })();
