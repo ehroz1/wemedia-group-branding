@@ -6,12 +6,12 @@
 @font-face { font-family: "Medeo Sans Display"; font-weight: 600 800; font-display: swap; src: url("../fonts/medeo-sans-display.woff2") format("woff2"); }
 
 :root {
-  --bg: oklch(1 0 0); --card: oklch(1 0 0); --border: oklch(0.922 0 0); --text: #16171c; --muted: #5d6070; --faint: #8a8d9c;
-  --accent: oklch(0.205 0 0); --accent-2: oklch(0.3 0 0); --ok: #1fb86a; --warn: #b86e00;
+  --bg: #f2f2f7; --card: #ffffff; --border: rgb(60 60 67 / .14); --text: #000000; --muted: #8a8a8e; --faint: #aeaeb2;
+  --accent: #007aff; --accent-2: #3395ff; --ok: #248a3d; --warn: #b86e00;
   --glass: rgb(255 255 255 / .52); --glass-strong: rgb(255 255 255 / .74); --glass-thin: rgb(255 255 255 / .28);
-  --rim: rgb(255 255 255 / .85); --rim-soft: rgb(255 255 255 / .45); --line: rgb(20 24 45 / .08);
-  --shadow: 0 1px 1px rgb(20 24 45 / .04), 0 10px 30px -6px rgb(40 50 110 / .16), 0 30px 60px -20px rgb(40 50 110 / .14);
-  --glass-bar: rgb(255 255 255 / .78); --stage: oklch(0.97 0 0); --blur: 24px; --sat: 1.8;
+  --rim: rgb(255 255 255 / .85); --rim-soft: rgb(255 255 255 / .45); --line: rgb(60 60 67 / .1);
+  --shadow: 0 1px 1px rgb(0 0 0 / .03), 0 10px 30px -8px rgb(0 0 0 / .1), 0 30px 60px -24px rgb(0 0 0 / .1);
+  --glass-bar: rgb(255 255 255 / .78); --stage: #f5f5f5; --blur: 24px; --sat: 1.8;
   --r-xl: 30px; --r-lg: 22px; --r-md: 16px;
   --display: "Medeo Sans Display", "Medeo Sans", -apple-system, "Segoe UI", Arial, sans-serif;
   --spring: cubic-bezier(.34, 1.45, .64, 1);
@@ -19,12 +19,12 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: oklch(0.145 0 0); --card: oklch(0.205 0 0); --border: oklch(1 0 0 / 10%); --text: #f4f5f9; --muted: #a3a6b6; --faint: #747789;
-  --accent: oklch(0.95 0 0); --accent-2: oklch(0.85 0 0); --ok: #32d27f; --warn: #ffb340;
-  --glass: rgb(38 40 54 / .46); --glass-strong: rgb(52 55 74 / .66); --glass-thin: rgb(255 255 255 / .07);
+  --bg: #000000; --card: #1c1c1e; --border: rgb(84 84 88 / .4); --text: #ffffff; --muted: #98989d; --faint: #636366;
+  --accent: #0a84ff; --accent-2: #409cff; --ok: #30d158; --warn: #ffb340;
+  --glass: rgb(44 44 46 / .5); --glass-strong: rgb(58 58 60 / .7); --glass-thin: rgb(255 255 255 / .07);
   --rim: rgb(255 255 255 / .3); --rim-soft: rgb(255 255 255 / .12); --line: rgb(255 255 255 / .09);
   --shadow: 0 1px 1px rgb(0 0 0 / .3), 0 14px 36px -8px rgb(0 0 0 / .55), 0 30px 70px -24px rgb(0 0 0 / .6);
-  --glass-bar: rgb(30 32 44 / .74); --stage: oklch(0.269 0 0); --blur: 28px; --sat: 1.6;
+  --glass-bar: rgb(28 28 30 / .78); --stage: #2c2c2e; --blur: 28px; --sat: 1.6;
   color-scheme: dark;
 }
 
@@ -272,38 +272,32 @@ h1, h2, h3, p { margin: 0; }
 }
 
 
-/* ===== Жидкое стекло на нейтральной палитре: без цветных пятен, только серые и белые тона. ===== */
-/* Фон: мягкие серые «облака» — за ними стекло красиво преломляет и размывает. */
+/* ===== Жидкое стекло в цветах iOS (как у bla-bla-text): серо-лавандовый фон, белые карточки, синий акцент. ===== */
 .aurora i { opacity: 1; }
 .aurora i:nth-child(1) { background: #ffffff; }
-.aurora i:nth-child(2) { background: #cfd2da; }
-.aurora i:nth-child(3) { background: #e4e6eb; }
-.aurora i:nth-child(4) { display: block; right: 8vmax; bottom: -30vmax; background: #b9bdc8; opacity: .55; animation-duration: 90s; animation-delay: -30s; }
-:root[data-theme="dark"] .aurora i { opacity: 1; }
-:root[data-theme="dark"] .aurora i:nth-child(1) { background: #2b2e38; }
-:root[data-theme="dark"] .aurora i:nth-child(2) { background: #3a3e4c; }
-:root[data-theme="dark"] .aurora i:nth-child(3) { background: #1b1d24; }
-:root[data-theme="dark"] .aurora i:nth-child(4) { background: #474c5e; opacity: .5; }
-/* Тонкая зернистость поверх фона, чтобы стекло было «живым». */
-.aurora::after { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: soft-light;
-  background-image: radial-gradient(rgb(0 0 0 / .08) 1px, transparent 1.2px); background-size: 4px 4px; }
-:root[data-theme="dark"] .aurora::after { background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.2px); }
+.aurora i:nth-child(2) { background: #e3e3ea; }
+.aurora i:nth-child(3) { background: #ececf2; }
+.aurora i:nth-child(4) { display: block; right: 8vmax; bottom: -30vmax; background: #dcdce4; opacity: .6; animation-duration: 90s; animation-delay: -30s; }
+:root[data-theme="dark"] .aurora i:nth-child(1) { background: #1c1c1e; }
+:root[data-theme="dark"] .aurora i:nth-child(2) { background: #141416; }
+:root[data-theme="dark"] .aurora i:nth-child(3) { background: #0a0a0b; }
+:root[data-theme="dark"] .aurora i:nth-child(4) { background: #232326; opacity: .6; }
+.aurora::after { content: ""; position: absolute; inset: 0; opacity: .4; mix-blend-mode: soft-light;
+  background-image: radial-gradient(rgb(0 0 0 / .07) 1px, transparent 1.2px); background-size: 4px 4px; }
+:root[data-theme="dark"] .aurora::after { background-image: radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.2px); }
 
-/* Монохромные акценты: чёрная «капля» вместо синей, как в iOS-приложениях без цвета. */
-.btn-tint, .btn-tint:hover { color: var(--bg); text-shadow: none;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 82%, #fff), var(--text));
-  box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 10px 24px -8px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -1px 0 rgb(0 0 0 / .2); }
-:root[data-theme="dark"] .btn-tint, :root[data-theme="dark"] .btn-tint:hover { background: linear-gradient(180deg, #fff, #d4d6de); color: #111; }
-.btn-tint[data-state="done"] { background: linear-gradient(180deg, #5be19a, var(--ok)); color: #fff; }
-.spin { border-color: color-mix(in srgb, var(--bg) 40%, transparent); border-top-color: var(--bg); }
-.use .tick { background: var(--text); color: var(--bg); }
-.use[aria-pressed="true"], .thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text), 0 10px 22px -10px rgb(0 0 0 / .4); }
-.sw[aria-pressed="true"], .sw:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--text); }
-.btn:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
-.tab:focus-visible { box-shadow: inset 0 0 0 2px var(--text); }
+/* Синяя главная кнопка и синие отметки выбора, зелёное «готово». */
+.btn-tint, .btn-tint:hover { color: #fff; text-shadow: none;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  box-shadow: 0 1px 2px rgb(0 60 160 / .3), 0 10px 24px -8px rgb(0 122 255 / .55), inset 0 1px 0 rgb(255 255 255 / .4); }
+.btn-tint[data-state="done"] { background: linear-gradient(180deg, #4cd37a, var(--ok)); box-shadow: 0 1px 2px rgb(0 70 30 / .3), 0 10px 24px -8px rgb(36 138 61 / .5), inset 0 1px 0 rgb(255 255 255 / .4); }
+.spin { border-color: rgb(255 255 255 / .4); border-top-color: #fff; }
+.use .tick { background: var(--accent); color: #fff; }
+.use[aria-pressed="true"], .thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent), 0 10px 22px -10px rgb(0 122 255 / .45); }
+.sw[aria-pressed="true"], .sw:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--accent); }
+.btn:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+.tab:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .card, .fc, .mc { border-radius: 28px; }
-
-/* Лёгкий «объём» при наведении на карточки и кнопки выбора. */
 .thumb:hover, .use:hover { transform: translateY(-2px) scale(1.015); }
 .thumb:active, .use:active { transform: scale(.97); transition-duration: .12s; }
 .stage-tag { box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--line); }
