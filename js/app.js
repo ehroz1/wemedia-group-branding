@@ -294,7 +294,6 @@
     const fonts = b.fonts.map((f) => f.family).join(", ");
     $("#main").replaceChildren(
       el("section", { class: "hero" }, [
-        el("div", {}, [el("h1", { text: b.name }), el("p", { class: "muted", text: `${nl} ${plural(nl, "логотип", "логотипа", "логотипов")} · шрифт ${fonts}` })]),
         el("div", { class: "acts" }, [
           b.guide ? el("a", { class: "btn", href: file(b.guide.url), target: "_blank" }, [icon("doc"), "Гайдлайн"]) : null,
           el("a", { class: "btn", href: file(b.zip.url), download: "" }, [icon("zip"), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),

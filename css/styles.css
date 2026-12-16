@@ -365,3 +365,4 @@ html { scroll-padding-top: 100px; }
 .swatches::-webkit-scrollbar { display: none; }
 .sw { flex-shrink: 0; }
 .pair > div { min-width: 0; }
+.hero { padding: 18px 2px 14px; }
