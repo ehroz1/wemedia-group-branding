@@ -50,7 +50,7 @@
     if (b.color) return b.color;
     const cols = fg(logo, fgKey).colors;
     if (cols.every((c) => lum(c) > 0.6)) return (bg(logo, logo.darkBg).color) || "#121317";
-    if (cols.some((c) => lum(c) < 0.15)) return "#f3f3f5";
+    if (cols.some((c) => lum(c) < 0.15)) return "#f5f5f5";
     return "";
   }
 
@@ -171,7 +171,7 @@
     const sys = matchMedia("(prefers-color-scheme: dark)");
     const apply = (t) => {
       document.documentElement.dataset.theme = t;
-      const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0b0b0f" : "#fafafa";
+      const m = $('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0a0a0a" : "#ffffff";
       document.dispatchEvent(new Event("themechange"));
     };
     let saved = null;
