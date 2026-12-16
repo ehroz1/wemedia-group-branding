@@ -319,12 +319,11 @@
     return faces.get(fam.main);
   }
   function fontCard(fam) {
-    const lic = fam.license === "OFL" ? ["Свободная лицензия", false] : fam.license === "free" ? ["Бесплатный", false] : ["Нужна лицензия", true];
     const n = fam.files.length;
     return el("article", { class: "fc glass" }, [
       el("div", { class: "fc-sample", style: `font-family:"${fontFace(fam)}";font-weight:${fam.mainWeight}`, text: "Аа Бб Вв Gg 123 Съешь же ещё этих мягких французских булок" }),
       el("div", { class: "fc-foot" }, [
-        el("div", { class: "grow" }, [el("b", { text: fam.family }), el("small", {}, [`${n} ${plural(n, "начертание", "начертания", "начертаний")}`, el("span", { class: "lic" + (lic[1] ? " is-paid" : ""), text: lic[0] })])]),
+        el("div", { class: "grow" }, [el("b", { text: fam.family }), el("small", {}, [`${n} ${plural(n, "начертание", "начертания", "начертаний")}`])]),
         el("a", { class: "btn", href: file(fam.zip.url), download: "" }, [icon("dl"), "Скачать", el("span", { class: "meta", text: size(fam.zip.size) })])])]);
   }
 
