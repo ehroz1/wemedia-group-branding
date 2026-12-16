@@ -336,15 +336,16 @@ html { scroll-padding-top: 100px; }
 .nav .lens { border-radius: 22px; }
 .controls { top: 100px; max-height: calc(100vh - 116px); }
 @media (max-width: 639px) {
-  html { scroll-padding-top: 130px; }
-  .nav { flex-wrap: wrap; padding: 8px 8px 6px 16px; gap: 6px 8px; border-radius: 26px; }
-  .nav-logo { order: 1; }
-  .nav .btn-tint { order: 2; margin-left: auto; }
-  .nav #theme, .nav > button:last-child { order: 3; }
-  .nav .tabs { order: 4; flex: 1 0 100%; }
+  html { scroll-padding-top: 84px; }
+  .nav { flex-wrap: nowrap; height: 56px; min-height: 0; padding: 6px 6px 6px 12px; gap: 6px; border-radius: 28px; }
+  .nav-logo { width: 54px; height: 22px; }
   .nav .tabs-in { justify-content: flex-start; }
-  .nav .tab { flex: 1 0 96px; height: 40px; }
+  .nav .tab { flex: 0 0 84px; min-width: 0; height: 40px; padding: 0 8px; }
+  .nav .btn-tint { width: 40px; height: 40px; padding: 0; }
+  .nav .btn-tint > :not(.ico) { display: none; }
+  .nav .btn-icon, .nav #theme, .nav > button:last-child { flex-shrink: 0; width: 40px; height: 40px; }
   .controls { top: 16px; }
 }
 .nav .nav-title { display: none; }
 .nav .tab { flex: 1 1 0; max-width: 150px; }
+@media (max-width: 639px) { .nav .tab { flex: 0 0 84px; max-width: none; } }
