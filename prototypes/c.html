@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Вариант C — Студия · Бренд-кит WE media group</title>
+<meta name="claude:search" content="Прототип C бренд-кита WE media group в виде студии: список логотипов слева, большой предпросмотр и панель настроек цвета, фона, формата и размера с кнопкой скачивания.">
 <link rel="stylesheet" href="common.css">
 <style>
   body { min-height: 100vh; }
@@ -83,7 +84,7 @@
 (function () {
   const { D, $, el, plural, size, fg, bg, defaultFg, stageColor, svg, formats, ready, download, fontRow, themeButton, extrasBlock } = P;
   $("#theme").replaceWith(themeButton());
-  $("#all").href = "../" + D.zip.url;
+  $("#all").href = P.file(D.zip.url);
   $("#allSize").textContent = size(D.zip.size);
   const NOTE = { png: "слайды", svg: "сайт", jpg: "почта", pdf: "печать", eps: "типография" };
   const HINT = { png: "Для презентаций, соцсетей и видео. Прозрачный фон сохраняется.", svg: "Вектор для сайта и дизайнеров: Figma, Illustrator.",
@@ -141,14 +142,14 @@
           raster ? el("div", {}, [el("div", { class: "cap", text: "Размер по длинной стороне" }), el("div", { class: "chips" }, [1000, 2000, 4000].map((s) => el("button", { class: "btn btn-sm",
             "aria-pressed": s === st.px, text: s + " px", onclick: () => { st.px = s; renderWork(); } })))]) : null,
           el("div", { class: "go" }, [el("button", { class: "btn btn-primary btn-lg", id: "go", onclick: () => download(l, st.fg, st.bg, st.fmt, st.px) }, [el("span", { class: "i i-dl" }), label]),
-            el("a", { class: "btn btn-ghost sub", href: "../" + l.zip.url, download: "" }, [`Все цвета и форматы · ZIP`, el("span", { class: "meta", text: size(l.zip.size) })])]),
+            el("a", { class: "btn btn-ghost sub", href: P.file(l.zip.url), download: "" }, [`Все цвета и форматы · ZIP`, el("span", { class: "meta", text: size(l.zip.size) })])]),
         ])]),
       el("div", { class: "below" }, [
         el("section", { class: "card" }, [el("div", { class: "card-h" }, [el("h3", { class: "cap", text: `Шрифты ${b.name}` })]), ...b.fonts.map((x) => fontRow(x, b.name))]),
         el("section", { class: "card" }, [el("div", { class: "card-h" }, [el("h3", { class: "cap", text: `Всё для ${b.name}` })]),
           el("div", { class: "chips", style: "margin:6px 0 4px" }, [
-            el("a", { class: "btn", href: "../" + b.zip.url, download: "" }, [el("span", { class: "i i-dl" }), "Бренд-кит платформы", el("span", { class: "meta", text: size(b.zip.size) })]),
-            b.guide ? el("a", { class: "btn btn-ghost", href: "../" + b.guide.url, target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд PDF"]) : null]),
+            el("a", { class: "btn", href: P.file(b.zip.url), download: "" }, [el("span", { class: "i i-dl" }), "Бренд-кит платформы", el("span", { class: "meta", text: size(b.zip.size) })]),
+            b.guide ? el("a", { class: "btn btn-ghost", href: P.file(b.guide.url), target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд PDF"]) : null]),
           extrasBlock(b) || el("p", { class: "muted", style: "font-size:13px;margin:8px 0 0", text: "Шаблонов и графики для этой платформы пока нет." })]),
       ]));
   }

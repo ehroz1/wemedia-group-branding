@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Вариант B — Одна платформа на экране · Бренд-кит WE media group</title>
+<meta name="claude:search" content="Прототип B бренд-кита WE media group: платформы выбираются вкладками-логотипами, на экране только выбранная платформа с логотипами, шрифтами и материалами.">
 <link rel="stylesheet" href="common.css">
 <style>
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 48px; }
@@ -61,7 +62,7 @@
 (function () {
   const { D, $, el, plural, size, svg, defaultFg, fontRow, themeButton, tile, extrasBlock } = P;
   $("#theme").replaceWith(themeButton());
-  $("#all").href = "../" + D.zip.url;
+  $("#all").href = P.file(D.zip.url);
   $("#allSize").textContent = size(D.zip.size);
 
   function pickers() {
@@ -80,8 +81,8 @@
       el("div", { class: "ph" }, [el("h1", { class: "display", text: b.name }),
         el("span", { class: "muted", text: `${nl} ${plural(nl, "логотип", "логотипа", "логотипов")} · ${b.fonts.map((f) => f.family).join(", ")}` }),
         el("div", { class: "acts" }, [
-          b.guide ? el("a", { class: "btn btn-ghost", href: "../" + b.guide.url, target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
-          el("a", { class: "btn btn-ghost", href: "../" + b.zip.url, download: "" }, [el("span", { class: "i i-dl" }), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
+          b.guide ? el("a", { class: "btn btn-ghost", href: P.file(b.guide.url), target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
+          el("a", { class: "btn btn-ghost", href: P.file(b.zip.url), download: "" }, [el("span", { class: "i i-dl" }), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
       el("div", { class: "grid" }, [el("div", { class: "logos" + (nl === 1 ? " is-one" : "") }, b.logos.map(tile)), panel]));
     if (user) scrollTo({ top: 0 });
   }

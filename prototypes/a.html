@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Вариант A — Компактная лента · Бренд-кит WE media group</title>
+<meta name="claude:search" content="Прототип A бренд-кита WE media group: одна страница, каждая платформа — компактная карточка с логотипами, шрифтами и материалами. Цвет логотипа меняется кружками, скачивание PNG и SVG в один клик.">
 <link rel="stylesheet" href="common.css">
 <style>
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 64px; }
@@ -64,15 +65,15 @@
 (function () {
   const { D, $, el, plural, size, fontRow, themeButton, tile, extrasBlock } = P;
   $("#theme").replaceWith(themeButton());
-  $("#all").href = "../" + D.zip.url;
+  $("#all").href = P.file(D.zip.url);
   $("#allSize").textContent = size(D.zip.size);
 
   for (const b of D.brands) {
     $("#nav").append(el("a", { href: "#" + b.slug, "data-slug": b.slug, text: b.name }));
     const nl = b.logos.length, nf = b.fonts.length;
     const acts = el("div", { class: "acts" }, [
-      b.guide ? el("a", { class: "btn btn-ghost", href: "../" + b.guide.url, target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
-      el("a", { class: "btn btn-ghost", href: "../" + b.zip.url, download: "" }, [el("span", { class: "i i-dl" }), "Всё ZIP", el("span", { class: "meta", text: size(b.zip.size) })]),
+      b.guide ? el("a", { class: "btn btn-ghost", href: P.file(b.guide.url), target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
+      el("a", { class: "btn btn-ghost", href: P.file(b.zip.url), download: "" }, [el("span", { class: "i i-dl" }), "Всё ZIP", el("span", { class: "meta", text: size(b.zip.size) })]),
     ]);
     const side = el("div", { class: "side" }, [el("h3", { text: nf > 1 ? "Шрифты" : "Шрифт" }), ...b.fonts.map((f) => fontRow(f, b.name))]);
     const ex = extrasBlock(b); if (ex) side.append(ex);

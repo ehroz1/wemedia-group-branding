@@ -5,6 +5,9 @@
   const D = window.BRANDKIT;
   const SLOT = /#C0FF([0-9A-F]{2})/gi;
 
+  // Где лежат файлы для скачивания: рядом с сайтом или (в превью) на живом сайте.
+  const FILES = window.PROTO_FILES || "../";
+  const file = (u) => FILES + u;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   function el(tag, attrs = {}, kids = []) {
@@ -83,7 +86,7 @@
   }
 
   function save(url, name) {
-    const a = el("a", { href: url, download: name || "" });
+    const a = el("a", { href: url, download: name || "", target: window.PROTO_FILES ? "_blank" : null });
     document.body.append(a); a.click(); a.remove();
   }
   function raster(text, px, type) {
@@ -102,11 +105,12 @@
     const f = ready(logo, fgKey, bgKey, fmt);
     const tag = fg(logo, fgKey).tag + (bgKey !== "none" ? "-on-" + bg(logo, bgKey).tag : "");
     if (f && (!(fmt === "png" || fmt === "jpg") || longSide === 4000)) {
-      save("../" + f.url, f.url.split("/").pop());
+      save(file(f.url), f.url.split("/").pop());
       toast("Скачивается " + f.url.split("/").pop());
       return;
     }
     if (!canMake(fmt)) { toast("Этот формат есть только в ZIP платформы"); return; }
+    if (window.PROTO_FILES) { toast("В превью такой файл не собирается — на сайте он скачается"); return; }
     const base = fullSvg(logo, fgKey, bgKey);
     let blob, name;
     if (fmt === "svg") {
@@ -153,7 +157,7 @@
   function fontRow(fam, sample) {
     const [lic, paid] = licLabel(fam);
     const n = fam.files.length;
-    const dl = el("a", { class: "btn btn-sm", href: "../" + fam.zip.url, download: "", title: "Скачать всё семейство" },
+    const dl = el("a", { class: "btn btn-sm", href: file(fam.zip.url), download: "", title: "Скачать всё семейство" },
       [el("span", { class: "i i-dl" }), el("span", { text: "ZIP" }), el("span", { class: "meta", text: size(fam.zip.size) })]);
     return el("div", { class: "font-row" }, [
       el("div", { class: "font-name" }, [document.createTextNode(fam.family),
@@ -247,10 +251,14 @@
           el("span", { class: "i i-chev" })]),
         el("div", { class: "more-list" }, [
           ...items.map(([name, sz, files]) => el("div", { class: "more-li" }, [el("span", { class: "n" }, [name, sz ? el("span", { class: "muted", text: " · " + sz }) : null]),
-            el("span", { class: "fl" }, files.map((f) => el("a", { class: "btn btn-sm", href: "../" + f.url, download: "", title: size(f.size) }, f.label || f.key)))])),
-          zip ? el("a", { class: "btn btn-sm btn-ghost", href: "../" + zip.url, download: "" }, [el("span", { class: "i i-dl" }), "Всё одним ZIP", el("span", { class: "meta", text: size(zip.size) })]) : null,
+            el("span", { class: "fl" }, files.map((f) => el("a", { class: "btn btn-sm", href: file(f.url), download: "", title: size(f.size) }, f.label || f.key)))])),
+          zip ? el("a", { class: "btn btn-sm btn-ghost", href: file(zip.url), download: "" }, [el("span", { class: "i i-dl" }), "Всё одним ZIP", el("span", { class: "meta", text: size(zip.size) })]) : null,
         ])]))]));
   }
 
-  window.P = { D, $, $$, el, plural, size, isDark, fg, bg, defaultFg, stageColor, svg, ready, formats, download, toast, fontRow, fontFace, themeButton, save, tile, extrasBlock };
+  if (window.PROTO_FILES) document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="http"]');
+    if (a) a.target = "_blank";
+  }, true);
+  window.P = { file, D, $, $$, el, plural, size, isDark, fg, bg, defaultFg, stageColor, svg, ready, formats, download, toast, fontRow, fontFace, themeButton, save, tile, extrasBlock };
 })();
