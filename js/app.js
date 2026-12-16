@@ -220,16 +220,11 @@
     const stage = el("div", { class: "stage" });
     const [f, g] = looks(l);
     paintStage(stage, l, f, g);
-    const quick = (fmt) => el("button", { class: "btn btn-sm" + (fmt === "png" ? " btn-primary" : ""), "data-act": fmt, title: `Скачать ${fmt.toUpperCase()} — как на картинке`,
-      onclick: (e) => { e.stopPropagation(); const [a, b] = looks(l); download(l, a, b, fmt, st.px); } },
-      [fmt === "png" ? el("span", { class: "i i-dl" }) : null, fmt.toUpperCase()]);
     const fgName = fg(l, f).label + (g !== "none" ? " на «" + bg(l, g).label.toLowerCase() + "»" : "");
     return el("article", { class: "lc", "data-logo": l.id, "aria-current": l === st.logo, tabindex: 0,
       onclick: () => select(l, true), onkeydown: (e) => { if (e.key === "Enter") select(l, true); } }, [
       stage,
-      el("div", { class: "lc-foot" }, [el("div", { class: "lc-name", title: l.name }, [l.name, el("small", { text: fgName })]),
-        el("div", { class: "lc-acts" }, [quick("png"), quick("svg"),
-          el("button", { class: "btn btn-sm btn-ghost", "data-act": "set", text: "Настроить", onclick: (e) => { e.stopPropagation(); select(l, true); } })])]),
+      el("div", { class: "lc-foot" }, [el("div", { class: "lc-name", title: l.name }, [l.name, el("small", { text: fgName })])]),
     ]);
   }
 
@@ -307,8 +302,8 @@
         el("div", { class: "acts" }, [
           b.guide ? el("a", { class: "btn btn-ghost", href: file(b.guide.url), target: "_blank" }, [el("span", { class: "i i-doc" }), "Гайд"]) : null,
           el("a", { class: "btn btn-ghost", href: file(b.zip.url), download: "" }, [el("span", { class: "i i-dl" }), `Всё для ${b.name}`, el("span", { class: "meta", text: size(b.zip.size) })])])]),
-      el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Логотипы" }), el("p", { class: "muted hint-d", text: "PNG и SVG — скачать как на картинке. Другой цвет, фон или формат — «Настроить»." }),
-        el("p", { class: "muted hint-m", text: "PNG и SVG — как на картинке. Другой цвет, фон или формат — нажмите на логотип." })])]),
+      el("div", { class: "sec-h" }, [el("div", {}, [el("h2", { text: "Логотипы" }), el("p", { class: "muted hint-d", text: "Нажмите на логотип — справа появятся цвет, фон, формат и кнопка «Скачать»." }),
+        el("p", { class: "muted hint-m", text: "Нажмите на логотип — откроются цвет, фон, формат и кнопка «Скачать»." })])]),
       // Логотипы и панель — одна строка: общий верх и общий низ.
       el("div", { class: "grid" + (nl === 1 ? " is-one" : "") }, [el("div", { class: "logos" }, b.logos.map(logoCard)), panel()]),
       // Шрифты и материалы — на всю ширину.

@@ -136,8 +136,6 @@ h1, h2, h3 { margin: 0; }
 .lc[aria-current="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 .lc .stage { border-radius: 8px; }
 .lc-foot { display: grid; gap: 8px; padding: 0 4px 2px; min-width: 0; }
-.lc-acts { display: flex; gap: 6px; }
-.lc-acts .btn-ghost { margin-left: auto; }
 .lc-name { flex: 1; min-width: 0; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lc-name small { display: block; font-weight: 400; color: var(--text-muted); font-size: 12px; }
 
@@ -201,7 +199,6 @@ h1, h2, h3 { margin: 0; }
   .logos { grid-template-columns: 1fr 1fr; gap: 8px; }
   .lc { padding: 6px; }
   .lc .btn-sm { padding: 0 7px; }
-  .lc-acts .btn-ghost { display: none; }
   .logos, .mats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mats { grid-template-columns: 1fr 1fr; gap: 8px; }
   .mc-img { height: 96px; }
