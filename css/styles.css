@@ -272,33 +272,48 @@ h1, h2, h3, p { margin: 0; }
 }
 
 
-/* ===== Жидкое стекло в цветах iOS (как у bla-bla-text): серо-лавандовый фон, белые карточки, синий акцент. ===== */
-.aurora i { opacity: 1; }
-.aurora i:nth-child(1) { background: #ffffff; }
-.aurora i:nth-child(2) { background: #e3e3ea; }
-.aurora i:nth-child(3) { background: #ececf2; }
-.aurora i:nth-child(4) { display: block; right: 8vmax; bottom: -30vmax; background: #dcdce4; opacity: .6; animation-duration: 90s; animation-delay: -30s; }
-:root[data-theme="dark"] .aurora i:nth-child(1) { background: #1c1c1e; }
-:root[data-theme="dark"] .aurora i:nth-child(2) { background: #141416; }
-:root[data-theme="dark"] .aurora i:nth-child(3) { background: #0a0a0b; }
-:root[data-theme="dark"] .aurora i:nth-child(4) { background: #232326; opacity: .6; }
-.aurora::after { content: ""; position: absolute; inset: 0; opacity: .4; mix-blend-mode: soft-light;
-  background-image: radial-gradient(rgb(0 0 0 / .07) 1px, transparent 1.2px); background-size: 4px 4px; }
-:root[data-theme="dark"] .aurora::after { background-image: radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.2px); }
+/* ===== Плоский вариант: без теней, градиентов и эффектов от мыши. Стекло — только размытие у плавающих панелей. ===== */
+.aurora { display: none; }
+*, *::before, *::after { text-shadow: none !important; }
+.glass { box-shadow: none; border: 1px solid var(--border); }
+.glass::before, .glass::after { display: none; }
+.card.glass, .fc.glass, .mc.glass { background: var(--card); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.card, .fc, .mc { border-radius: 22px; }
+.nav, .tabs, .dock, .toast { background: color-mix(in srgb, var(--card) 78%, transparent); }
+.stage, .stage-tag { box-shadow: none; }
+.stage-tag { border: 1px solid var(--border); }
 
-/* Синяя главная кнопка и синие отметки выбора, зелёное «готово». */
-.btn-tint, .btn-tint:hover { color: #fff; text-shadow: none;
-  background: linear-gradient(180deg, var(--accent-2), var(--accent));
-  box-shadow: 0 1px 2px rgb(0 60 160 / .3), 0 10px 24px -8px rgb(0 122 255 / .55), inset 0 1px 0 rgb(255 255 255 / .4); }
-.btn-tint[data-state="done"] { background: linear-gradient(180deg, #4cd37a, var(--ok)); box-shadow: 0 1px 2px rgb(0 70 30 / .3), 0 10px 24px -8px rgb(36 138 61 / .5), inset 0 1px 0 rgb(255 255 255 / .4); }
+.btn { box-shadow: none; border: 1px solid var(--border); background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.btn:hover { transform: none; background: var(--stage); }
+.btn:active { transform: scale(.97); }
+.btn-tint, .btn-tint:hover, .btn-tint[data-state="done"] { background: var(--accent); color: #fff; border-color: transparent; box-shadow: none; }
+.btn-tint:hover { opacity: .92; }
+.btn-tint[data-state="done"] { background: var(--ok); }
 .spin { border-color: rgb(255 255 255 / .4); border-top-color: #fff; }
-.use .tick { background: var(--accent); color: #fff; }
-.use[aria-pressed="true"], .thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent), 0 10px 22px -10px rgb(0 122 255 / .45); }
-.sw[aria-pressed="true"], .sw:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--accent); }
-.btn:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
-.tab:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
-.card, .fc, .mc { border-radius: 28px; }
-.thumb:hover, .use:hover { transform: translateY(-2px) scale(1.015); }
-.thumb:active, .use:active { transform: scale(.97); transition-duration: .12s; }
-.stage-tag { box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--line); }
+.btn:focus-visible, .thumb:focus-visible, .use:focus-visible, .sw:focus-visible { box-shadow: none; outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab:focus-visible { box-shadow: none; outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.lens { background: var(--stage); box-shadow: none; border: 1px solid var(--border); }
+:root[data-theme="dark"] .lens { background: #3a3a3c; box-shadow: none; }
+
+.thumb, .use, .seg { background: transparent; box-shadow: none; border: 1px solid var(--border); }
+.thumb:hover, .use:hover { transform: none; background: var(--stage); }
+.thumb:active, .use:active { transform: none; }
+.thumb[aria-pressed="true"], .use[aria-pressed="true"] { background: transparent; box-shadow: none; border-color: var(--accent); outline: 1px solid var(--accent); }
+.seg button[aria-pressed="true"] { background: var(--card); box-shadow: none; transform: none; border: 1px solid var(--border); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: #3a3a3c; }
+.sw, .sw[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--border); transform: none; }
+.sw[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* «Куда будете вставлять» — компактные строки: значок, название и подпись в одну линию. */
+.uses { gap: 4px; }
+.use { gap: 10px; padding: 5px 10px 5px 6px; border-radius: 12px; }
+.use i, .use[aria-pressed="true"] i { width: 28px; height: 28px; border-radius: 8px; background: var(--stage); color: var(--text); box-shadow: none; }
+.use[aria-pressed="true"] i { background: var(--accent); color: #fff; }
+.use i .ico { width: 16px; height: 16px; }
+.use > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
+.use b { display: inline; font-size: 14px; }
+.use small { display: inline; font-size: 12px; }
+.use .tick { width: 18px; height: 18px; transition: opacity .2s; transform: none; }
+.use .tick .ico { width: 11px; height: 11px; }
 .hero h1, .sec-h h2 { font-weight: 720; }
